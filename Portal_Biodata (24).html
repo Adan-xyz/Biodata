@@ -1,0 +1,871 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portal Biodata</title>
+<style>
+:root{--bg:#f4f5f8;--sf:#fff;--tx:#151a2c;--mu:#667085;--bd:#e1e4ea;--pr:#1e2a4a;--pt:#fff;--ac:#e8ebf2;--ph:#d8dce5;--ps:#a3a9b8;--dg:#c0392b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--hd:#fff;--sd:#fff;--in:#fff;--gr:none;--lk:#1e2a4a;color-scheme:light}
+:root[data-theme="dark"]{--bg:#1a1b26;--sf:#2b2d31;--tx:#e3e5e8;--mu:#a0a6b1;--bd:#3f4147;--pr:#5865f2;--pt:#fff;--ac:#393c43;--ph:#3a3c43;--ps:#6d6f78;--dg:#ff7b6b;--hd:rgba(26,27,38,.85);--sd:transparent;--in:#1e1f22;--lk:#9aa9ff;--gr:linear-gradient(160deg,#2b2d4f 0%,#1d1e30 40%,#17181f 100%);color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background-color:var(--bg);background-image:var(--gr);background-attachment:fixed;color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.mu{color:var(--mu)}
+:focus-visible{outline:2px solid var(--pr);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 16px;border:1px solid var(--bd);border-radius:10px;background:var(--sf);cursor:pointer}
+.btn.pr{background:var(--pr);color:var(--pt);border-color:var(--pr);font-weight:600}
+.btn.dg{color:var(--dg)}
+.ib{width:42px;padding:0}
+input[type=text],input[type=password],select{width:100%;min-height:44px;padding:0 12px;border:1px solid var(--bd);border-radius:10px;background:var(--sf)}
+label{display:block;font-size:14px;color:var(--mu);margin:12px 0 4px}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;align-items:center;gap:10px;padding:10px 16px;background:var(--hd);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--bd)}
+.logo{font-weight:800;letter-spacing:.02em;display:flex;align-items:center;gap:10px;margin-right:auto}
+.shell{display:grid;grid-template-columns:230px 1fr;min-height:calc(100vh - 64px)}
+nav.side{padding:14px 12px;border-right:1px solid var(--bd);background:var(--sd);display:flex;flex-direction:column;gap:4px}
+.nv{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;cursor:pointer;text-align:left;width:100%}
+.nv[aria-current=page]{background:var(--ac);font-weight:600}
+nav.side .sp{margin-top:auto;border-top:1px solid var(--bd);padding-top:8px}
+main{padding:22px 24px 90px;min-width:0}
+h1.t{font-size:28px;margin:0 0 16px;letter-spacing:-.01em}
+h2.t{font-size:20px;margin:30px 0 12px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.bar .grow{flex:1 1 220px;position:relative}
+.bar .grow svg{position:absolute;left:12px;top:12px;color:var(--mu)}
+.bar .grow input{padding-left:40px}
+.bar select{width:auto}
+.seg{display:flex;gap:4px}
+.seg .btn[aria-pressed=true]{background:var(--ac)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.card{position:relative;background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:10px;cursor:pointer}
+.card:hover{border-color:var(--ps)}
+.ph{position:relative;aspect-ratio:1/1;border-radius:10px;background:var(--ph) center/cover no-repeat;display:grid;place-items:center;color:var(--ps);overflow:hidden}
+.ph svg{width:56%;height:56%;stroke-width:1.2}
+.tag{position:absolute;left:8px;top:8px;background:var(--sf);color:var(--tx);font-size:12px;padding:2px 8px;border-radius:6px}
+.cb{position:absolute;right:8px;top:8px;width:34px;min-height:34px;border-radius:8px;background:var(--sf);border:0;display:grid;place-items:center;cursor:pointer}
+.nm{display:flex;align-items:center;gap:6px;margin-top:10px;font-weight:600}
+.nm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.nm button{border:0;background:none;color:var(--mu);cursor:pointer;display:grid;place-items:center;width:32px;height:32px;border-radius:8px}
+.add{border:2px dashed var(--ps);background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:200px;color:var(--mu);font:inherit}
+.add svg{width:36px;height:36px}
+.list .grid{grid-template-columns:1fr;gap:8px}
+.list .card{display:flex;align-items:center;gap:12px;padding:8px}
+.list .ph{width:56px;aspect-ratio:1/1;flex:none;border-radius:50%}
+.list .nm{margin:0;flex:1;min-width:0}
+.list .add{min-height:60px;flex-direction:row;justify-content:center}
+.list .add svg{width:22px;height:22px}
+.list .cb{position:static;margin:0}
+.empty{padding:40px 16px;text-align:center;color:var(--mu);border:1px dashed var(--bd);border-radius:14px}
+nav.bot{display:none}
+.dh{display:flex;justify-content:space-between;gap:8px;margin-bottom:16px;max-width:640px}
+.prof{display:flex;align-items:center;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.prof .ph{width:96px;border-radius:50%;flex:none}
+.prof h1{margin:0;overflow-wrap:anywhere}
+.bk{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin-bottom:10px;max-width:640px}
+.bk h3{margin:0 0 6px;font-size:17px}
+.bk.f{display:flex;gap:12px;justify-content:space-between}
+.bk.f span:last-child{text-align:right;overflow-wrap:anywhere}
+.bk a{color:var(--lk)}
+.pre{white-space:pre-wrap;margin:0;overflow-wrap:anywhere}
+.bk ul{margin:0;padding-left:20px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{background:var(--ac);border-radius:999px;padding:2px 12px;font-size:14px}
+.tl{display:grid;grid-template-columns:minmax(80px,120px) 1fr;gap:6px 12px}.tl b{font-weight:600;color:var(--mu)}
+.bty{font-size:13px;color:var(--mu)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px}
+.gt{position:relative;aspect-ratio:1/1;border-radius:8px;background:var(--ph) center/cover no-repeat;cursor:pointer;overflow:hidden;display:grid;place-items:center;color:var(--mu)}
+.gt.v::after{content:"▶";position:absolute;right:6px;bottom:6px;width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:11px;display:grid;place-items:center}
+.add2{border:2px dashed var(--ps);background:none}
+.lb{position:fixed;inset:0;z-index:40;background:#000;display:flex;align-items:center;justify-content:center;touch-action:none}
+.lbm{width:100%;height:100%;display:grid;place-items:center;padding:56px 0 64px}
+.lbm img,.lbm video{max-width:100%;max-height:100%;object-fit:contain;touch-action:none;user-select:none;-webkit-user-drag:none;transform-origin:center}
+.lbx,.lbn{position:absolute;z-index:2;border:0;background:rgba(255,255,255,.18);color:#fff;width:44px;height:44px;border-radius:50%;font-size:22px;cursor:pointer}
+.lbx{top:calc(10px + env(safe-area-inset-top,0px));right:12px}
+.lbn{top:50%;transform:translateY(-50%)}.lbn.p{left:10px}.lbn.n{right:10px}
+.lbc{position:absolute;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));color:#fff;text-align:center;font-size:14px;background:linear-gradient(transparent,rgba(0,0,0,.7))}
+.lbc span{opacity:.7;margin-left:8px}
+.bn{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px;margin-bottom:16px;border:1px solid var(--bd);border-radius:12px;background:var(--sf)}
+.bn span{flex:1 1 200px}
+.be{display:flex;gap:6px;margin-top:8px}
+textarea{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--sf);resize:vertical}
+input[type=date]{width:100%;min-height:44px;padding:0 12px;border:1px solid var(--bd);border-radius:10px;background:var(--sf)}
+input[type=text],input[type=password],input[type=date],textarea,select{background:var(--in)}
+.set{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:6px 16px;margin-bottom:16px;max-width:560px}
+.set h3{margin:12px 0 4px;font-size:16px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--bd)}
+.row:first-of-type{border-top:0}
+.ov{position:fixed;inset:0;z-index:20;background:rgba(10,14,28,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.box{width:100%;max-width:420px;max-height:90vh;overflow:auto;background:var(--sf);border-radius:16px;padding:20px}
+.box h2{margin:0 0 4px;font-size:20px}
+.acts{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.sheet .box button.nv{border:1px solid var(--bd);margin-bottom:8px}
+#lock{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+#lock .box{border:1px solid var(--bd)}
+.err{color:var(--dg);font-size:14px;min-height:20px;margin-top:8px}
+.big{font-size:22px;letter-spacing:.3em;text-align:center}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:60;font-size:14px;max-width:90vw}
+@media (max-width:719px){
+.shell{display:block}nav.side{display:none}
+main{padding:16px 14px 100px}
+h1.t{font-size:24px}
+.grid{grid-template-columns:repeat(2,1fr);gap:10px}
+.hd-new span{display:none}.hd-new{width:42px;padding:0}
+nav.bot{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--sf);border-top:1px solid var(--bd);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+nav.bot .nv{flex-direction:column;gap:2px;font-size:12px;justify-content:center;min-height:50px;padding:0;text-align:center}
+.toast{bottom:100px}
+}
+
+:root[data-ui="v2"]:not([data-theme="dark"]){--bg:#f4f5f8;--sf:#fff;--tx:#151a2c;--mu:#667085;--bd:#e1e4ea;--pr:#1e2a4a;--pt:#fff;--ac:#e8ebf2;--ph:#d8dce5;--ps:#a3a9b8;--dg:#c0392b;--hd:#fff;--sd:#fff;--in:#fff;--lk:#1e2a4a;--gr:none;--t0:#e4e8f4;--t1:#dcece6;--t2:#e0e8f2;--t3:#efe3ea;--t4:#ebe9d6;color-scheme:light}
+:root[data-ui="v2"][data-theme="dark"]{--bg:#101012;--sf:#1a1a1d;--tx:#f1efe9;--mu:#9b978f;--bd:#2c2c30;--pr:#f1efe9;--pt:#101012;--ac:#26262a;--ph:#26262a;--ps:#5d5a55;--dg:#ff8a78;--hd:#101012;--sd:transparent;--in:#1a1a1d;--lk:#f1efe9;--gr:none;--t0:#3a3226;--t1:#2a3528;--t2:#27323f;--t3:#3d2b32;--t4:#37341f;color-scheme:dark}
+[data-ui=v2] header.top{background:var(--hd);border-bottom:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+[data-ui=v2] .logo{font-size:14px;letter-spacing:.1em}
+[data-ui=v2] header.top .btn{border-color:transparent;background:transparent}
+[data-ui=v2] header.top .hd-new{display:none}
+[data-ui=v2] nav.side{display:none}
+[data-ui=v2] .shell{display:block;min-height:0}
+[data-ui=v2] main{max-width:640px;margin:0 auto;padding:4px 16px 130px}
+[data-ui=v2] .btn{border-radius:999px}
+[data-ui=v2] input,[data-ui=v2] select,[data-ui=v2] textarea{border-radius:14px}
+[data-ui=v2] .toast{bottom:110px}
+[data-ui=v2] nav.bot{display:flex;position:fixed;left:50%;right:auto;top:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:auto;gap:6px;padding:6px;border:1px solid var(--bd);border-radius:999px;background:var(--sf);box-shadow:0 10px 30px rgba(0,0,0,.18);z-index:8;align-items:center}
+[data-ui=v2] nav.bot:empty{display:none}
+[data-ui=v2] nav.bot .nv{width:52px;height:52px;min-height:0;padding:0;justify-content:center;border-radius:50%;color:var(--mu);background:none}
+[data-ui=v2] nav.bot .nv[aria-current=page]{color:var(--tx);background:var(--ac)}
+[data-ui=v2] nav.bot .nv.ad{background:var(--pr);color:var(--pt);width:60px;height:60px;margin:0 4px}
+[data-ui=v2] .v2h{margin:6px 2px 14px}
+[data-ui=v2] .v2h h1{margin:0;font-size:34px;line-height:1.05;font-weight:800;letter-spacing:-.03em}
+[data-ui=v2] .v2h p{margin:4px 0 0}
+[data-ui=v2] .v2q{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+[data-ui=v2] .v2q .bar{flex:1;margin:0;min-width:0}
+[data-ui=v2] .v2q input{border-radius:999px;background:var(--sf);border-color:transparent}
+[data-ui=v2] .pillbtn{min-height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--ac);color:var(--tx);font-weight:600;cursor:pointer;white-space:nowrap}
+[data-ui=v2] .chips{display:flex;gap:8px;overflow-x:auto;margin-bottom:16px;scrollbar-width:none}
+[data-ui=v2] .chip{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;border:1px solid var(--bd);border-radius:999px;background:none;color:var(--mu);font-weight:600;cursor:pointer;white-space:nowrap}
+[data-ui=v2] .chip[aria-selected=true]{background:var(--pr);border-color:var(--pr);color:var(--pt)}
+[data-ui=v2] .chip small{font-size:12px;opacity:.7}
+[data-ui=v2] .sortr{margin-bottom:10px}
+[data-ui=v2] .sortr select{width:auto;min-height:40px}
+[data-ui=v2] .deck{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:4px max(18px,calc(50% - min(39vw,170px))) 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+[data-ui=v2] .deck::-webkit-scrollbar{display:none}
+[data-ui=v2] .deck .empty{flex:1;margin:0 2px}
+[data-ui=v2] .slide{position:relative;flex:none;width:min(78vw,340px);aspect-ratio:3/4;border-radius:28px;overflow:hidden;scroll-snap-align:center;cursor:pointer;background:var(--ph);color:#fff}
+[data-ui=v2] .slide::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.75),rgba(0,0,0,0) 52%);pointer-events:none}
+[data-ui=v2] .pic{position:absolute;inset:0;background:var(--ph) center/cover no-repeat;display:grid;place-items:center}
+[data-ui=v2] .pic .in{font-size:96px;font-weight:800;letter-spacing:-.04em;color:var(--tx);opacity:.85;margin-bottom:60px}
+[data-ui=v2] .dots{position:absolute;top:12px;right:12px;z-index:2;width:40px;height:40px;border:0;border-radius:50%;background:rgba(0,0,0,.35);color:#fff;display:grid;place-items:center;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+[data-ui=v2] .cap{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:18px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+[data-ui=v2] .cap b{font-size:26px;line-height:1.1;font-weight:700;letter-spacing:-.02em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+[data-ui=v2] .cap .sm{font-size:13px;color:rgba(255,255,255,.8)}
+[data-ui=v2] .cap .st{background:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:3px 10px;border-radius:999px;font-size:12px;color:#fff}
+[data-ui=v2] .slide.addc{border:2px dashed var(--ps);background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:var(--mu);font-weight:600;font-size:16px;padding:0}
+[data-ui=v2] .slide.addc::after{display:none}
+[data-ui=v2] .addc .pl{width:64px;height:64px;border-radius:50%;background:var(--pr);color:var(--pt);display:grid;place-items:center}
+[data-ui=v2] .addc .pl svg{width:28px;height:28px}
+[data-ui=v2] .cnt2{text-align:center;color:var(--mu);font-size:14px;font-weight:600;margin:6px 0 0}
+.st{display:inline-flex;align-items:center;gap:6px;font-weight:500}
+.st i{width:8px;height:8px;border-radius:50%;background:var(--ps)}
+.st.s-aktif i{background:#22c55e}
+.st.s-draf i{background:#f59e0b}
+[data-ui=v2] .rows{display:flex;flex-direction:column;gap:8px}
+[data-ui=v2] .row2{display:flex;align-items:center;gap:12px;padding:10px;border-radius:18px;background:var(--sf);cursor:pointer}
+[data-ui=v2] .row2>button{border:0;background:none;color:var(--mu);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;cursor:pointer;flex:none}
+[data-ui=v2] .av{width:48px;height:48px;border-radius:14px;background:var(--ph) center/cover no-repeat;display:grid;place-items:center;font-weight:700;flex:none;color:var(--tx)}
+[data-ui=v2] .rt{flex:1;min-width:0}
+[data-ui=v2] .rt b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+[data-ui=v2] .rt .sub{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mu);flex-wrap:wrap}
+[data-ui=v2] .row2 .st.s-aktif{color:#12803f}
+:root[data-ui="v2"][data-theme="dark"] .row2 .st.s-aktif{color:#6ee7a0}
+[data-ui=v2] .pic[data-c="0"],[data-ui=v2] .av[data-c="0"],[data-ui=v2] .ph[data-c="0"]{background-color:var(--t0)}
+[data-ui=v2] .pic[data-c="1"],[data-ui=v2] .av[data-c="1"],[data-ui=v2] .ph[data-c="1"]{background-color:var(--t1)}
+[data-ui=v2] .pic[data-c="2"],[data-ui=v2] .av[data-c="2"],[data-ui=v2] .ph[data-c="2"]{background-color:var(--t2)}
+[data-ui=v2] .pic[data-c="3"],[data-ui=v2] .av[data-c="3"],[data-ui=v2] .ph[data-c="3"]{background-color:var(--t3)}
+[data-ui=v2] .pic[data-c="4"],[data-ui=v2] .av[data-c="4"],[data-ui=v2] .ph[data-c="4"]{background-color:var(--t4)}
+[data-ui=v2] .ph .in{font-weight:800;color:var(--tx)}
+[data-ui=v2] .dh,[data-ui=v2] .prof,[data-ui=v2] .bk,[data-ui=v2] .empty{max-width:560px;margin-left:auto;margin-right:auto}
+[data-ui=v2] .prof{flex-direction:column;align-items:stretch;gap:14px;margin-bottom:22px}
+[data-ui=v2] .prof .ph{width:100%;aspect-ratio:4/5;border-radius:28px}
+[data-ui=v2] .prof .ph .in{font-size:110px}
+[data-ui=v2] .prof h1.t{font-size:32px;font-weight:800;letter-spacing:-.03em}
+[data-ui=v2] .bk{background:var(--sf);border:0;border-radius:20px;padding:16px 18px}
+[data-ui=v2] .set{border:0;border-radius:20px}
+@media (min-width:720px){[data-ui=v2] .deck{flex-wrap:wrap;justify-content:center;overflow:visible;margin:0;padding:4px 0}[data-ui=v2] .slide{width:260px}[data-ui=v2] #cnt{display:none}}
+.lbs{position:absolute;z-index:2;top:calc(10px + env(safe-area-inset-top,0px));left:12px;border:0;background:rgba(255,255,255,.18);color:#fff;height:44px;padding:0 16px;border-radius:22px;font-size:14px;cursor:pointer}
+.ph[data-a=viewp]{cursor:zoom-in}
+[data-ui=v2] header.top{padding:6px 16px;min-height:0;transition:transform .25s ease}
+[data-ui=v2] header.top .btn.ib{width:40px;min-height:40px;height:40px}
+[data-ui=v2] .logo{font-size:20px;letter-spacing:-.02em;font-weight:800}
+[data-ui=v2] body.hh header.top{transform:translateY(calc(-100% - env(safe-area-inset-top,0px)))}
+[data-ui=v2] main{padding-top:6px}
+[data-ui=v2] .v2q .grow{min-width:0;flex-basis:0}
+.iconb{position:relative;width:44px;height:44px;flex:none;border:0;border-radius:50%;background:var(--ac);color:var(--tx);display:grid;place-items:center;cursor:pointer;padding:0}
+.iconb svg{width:20px;height:20px}
+.iconb select{position:absolute;inset:0;width:100%;height:100%;min-height:0;opacity:0;cursor:pointer;border-radius:50%}
+.v2c{display:flex;align-items:center;gap:8px;margin-bottom:16px}
+.v2c .chips{flex:1;min-width:0;margin:0}
+.v2c .iconb,.iconb{margin:0}
+.vseg{display:flex;flex:none;gap:2px;padding:3px;background:var(--ac);border-radius:999px}
+.vseg button{width:38px;height:38px;border:0;border-radius:50%;background:none;color:var(--mu);display:grid;place-items:center;cursor:pointer;padding:0}
+.vseg button[aria-pressed=true]{background:var(--sf);color:var(--tx);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.vseg svg{width:20px;height:20px}
+[data-ui=v2] .tile .ph{position:relative}
+[data-ui=v2] .tile .dots{top:8px;right:8px;width:36px;height:36px}
+[data-ui=v2] .tile .nm{justify-content:center;text-align:center}
+[data-ui=v2] .tile .nm span{width:100%;overflow:hidden;text-overflow:ellipsis;text-align:center}
+[data-ui=v2] .tile .ph .in{font-size:44px}
+[data-ui=v2] .tile .dots{top:3px;right:3px;width:32px;height:32px;display:grid;place-items:start center;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+[data-ui=v2] .tile .dots svg{width:22px;height:22px;margin-top:-2px;stroke-width:3.5;filter:drop-shadow(0 1px 2px rgba(0,0,0,.7))}
+[data-ui=v2] .tile .ph .st{position:absolute;left:6px;bottom:6px;padding:2px 8px;border-radius:999px;font-size:11px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35);background:rgba(0,0,0,.4);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.sws{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.sws .swb{margin:0}
+.hexr{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.hexr small{flex-basis:100%}
+.hexr input{width:130px;min-height:44px;text-transform:uppercase;font-family:ui-monospace,Menlo,Consolas,monospace}
+.swb{width:36px;height:36px;border-radius:50%;border:2px solid var(--bd);cursor:pointer;padding:0;position:relative;display:block;flex:none}
+.swb.on{outline:3px solid var(--tx);outline-offset:2px}
+.swb.cust{background:conic-gradient(#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00);overflow:hidden}
+.swb.cust input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;min-height:0;border:0;padding:0}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fold{background:var(--sf);border:1px solid var(--bd);border-radius:20px;padding:8px;cursor:pointer}
+.fcov{position:relative;aspect-ratio:1/1;border-radius:14px;overflow:hidden;background:var(--ph)}
+.fi{position:absolute;inset:0;display:grid;place-items:center;color:var(--tx)}
+.fi svg{width:44px;height:44px}
+.fi[data-c="0"]{background:var(--t0)}.fi[data-c="1"]{background:var(--t1)}.fi[data-c="2"]{background:var(--t2)}.fi[data-c="3"]{background:var(--t3)}.fi[data-c="4"]{background:var(--t4)}
+.mos{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2px}
+.mos i{background:var(--ph) center/cover no-repeat}
+.mos.m1 i{grid-area:1/1/3/3}.mos.m2 i{grid-row:1/3}.mos.m3 i:first-child{grid-row:1/3}
+.fn{padding:8px 4px 4px;text-align:center}
+.fn b{display:block;font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fn span{font-size:12px}
+.fold .dots{position:absolute;top:3px;right:3px;width:32px;height:32px;border:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;color:#fff;display:grid;place-items:start center;cursor:pointer;padding:0}
+.fold .dots svg{width:22px;height:22px;margin-top:-2px;stroke-width:3.5;filter:drop-shadow(0 1px 2px rgba(0,0,0,.7))}
+.gh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 2px 10px;font-weight:700;font-size:17px}
+.gh .pillbtn{min-height:36px;padding:0 14px;font-size:14px}
+.hint{margin:4px 2px 12px}
+.sep{color:var(--mu);align-self:center;font-style:normal;flex:none}
+@media (min-width:720px){.fgrid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}}
+.v2c{gap:6px}
+.v2c .chips{gap:6px}
+.v2c .chip{padding:0 10px}
+.v2c .iconb{width:40px;height:40px}
+.iconb.on{background:var(--pr);color:var(--pt)}
+</style>
+</head>
+<body>
+<div id="app" hidden>
+<header class="top">
+<div class="logo"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8zM14 3v5h5M9 13h6M9 17h4"/></svg><span id="lt">PORTAL BIODATA</span></div>
+<button class="btn pr hd-new" data-a="add" aria-label="Buat baru"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Buat Baru</span></button>
+<button class="btn ib" data-a="theme" aria-label="Ganti tema terang atau gelap"><svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM12 3v18"/></svg></button>
+<button class="btn ib" data-a="lock" aria-label="Kunci sekarang"><svg viewBox="0 0 24 24"><path d="M6 11h12v9H6zM8 11V8a4 4 0 018 0v3"/></svg></button>
+</header>
+<div class="shell">
+<nav class="side" id="side"></nav>
+<main id="main"></main>
+</div>
+<nav class="bot" id="bot"></nav>
+</div>
+<div id="lock" hidden></div>
+<div id="layer"></div>
+
+<script>
+"use strict";
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const P={home:"M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10",user:"M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6",file:"M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8zM14 3v5h5M9 14l2 2 4-4",box:"M3 4h18v4H3zM5 8v12h14V8M10 12h4",gear:"M12 15a3 3 0 100-6 3 3 0 000 6zM19 12c0-.4 0-.8-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 00-2-1.2L14.300 3h-4l-.4 2.700a7 7 0 00-2 1.200l-2.300-1-2 3.400 2 1.500A7 7 0 005 12c0 .4 0 .8.1 1.200l-2 1.500 2 3.400 2.300-1a7 7 0 002 1.200l.4 2.700h4l.4-2.700a7 7 0 002-1.200l2.300 1 2-3.400-2-1.500c.1-.4.1-.8.1-1.200z",plus:"M12 5v14M5 12h14",arrow:"M5 12h14M13 6l6 6-6 6",folder:"M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z",cards:"M8 5h8a2 2 0 012 2v10a2 2 0 01-2 2H8a2 2 0 01-2-2V7a2 2 0 012-2zM3 8v8M21 8v8",sort:"M8 4v16M8 4L5 7M8 4l3 3M16 20V4M16 20l-3-3M16 20l3-3",cam:"M4 8h3l2-3h6l2 3h3v11H4zM12 17a3.500 3.500 0 100-7 3.500 3.500 0 000 7z",pen:"M4 20l1-4L16 5l3 3L8 19zM14 7l3 3",dots:"M5 12h.01M12 12h.01M19 12h.01",grid:"M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",list:"M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01",search:"M11 18a7 7 0 100-14 7 7 0 000 14zM21 21l-5-5"};
+const ic=n=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+
+/* ---------- penyimpanan lokal (IndexedDB) ---------- */
+const dbp=new Promise((res,rej)=>{const r=indexedDB.open("portal-biodata",2);
+r.onupgradeneeded=()=>{const d=r.result;for(const[n,k]of[["biodata","id"],["settings","key"],["media","id"]])if(!d.objectStoreNames.contains(n))d.createObjectStore(n,{keyPath:k})};
+r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+const tx=(s,m,f)=>dbp.then(d=>new Promise((res,rej)=>{const t=d.transaction(s,m),q=f(t.objectStore(s));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error||new Error("Transaksi dibatalkan"))}));
+const Store={mput:v=>tx("media","readwrite",o=>o.put(v)),mget:id=>tx("media","readonly",o=>o.get(id)),mdel:id=>tx("media","readwrite",o=>o.delete(id)),all:()=>tx("biodata","readonly",o=>o.getAll()),put:v=>tx("biodata","readwrite",o=>o.put(v)),del:id=>tx("biodata","readwrite",o=>o.delete(id)),
+get:k=>tx("settings","readonly",o=>o.get(k)).then(r=>r&&r.value),set:(k,value)=>tx("settings","readwrite",o=>o.put({key:k,value}))};
+// Simpan perubahan biodata dan media dalam satu transaksi: berhasil bersama atau batal bersama.
+async function commitMediaChange(r,{add=[],remove=[],deleteRecord=false}={}){
+ const db=await dbp;return new Promise((res,rej)=>{
+  const t=db.transaction(["biodata","media"],"readwrite"),bo=t.objectStore("biodata"),mo=t.objectStore("media");let failure;
+  t.oncomplete=()=>res();t.onabort=()=>rej(failure||t.error||new Error("Transaksi dibatalkan"));
+  try{for(const m of add)mo.add(m);for(const id of remove)mo.delete(id);if(deleteRecord)bo.delete(r.id);else bo.put(r)}catch(x){failure=x;t.abort()}
+ });
+}
+const UI2=()=>document.documentElement.dataset.ui==="v2";
+const ORIG=()=>ls("bp_orig")==="1";
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+
+/* ---------- PIN & pertanyaan pemulihan ---------- */
+const enc=new TextEncoder(),norm=s=>s.trim().toLowerCase().replace(/\s+/g," ");
+async function hash(t,salt){const k=await crypto.subtle.importKey("raw",enc.encode(t),"PBKDF2",false,["deriveBits"]);
+const b=await crypto.subtle.deriveBits({name:"PBKDF2",salt,iterations:100000,hash:"SHA-256"},k,256);return btoa(String.fromCharCode(...new Uint8Array(b)))}
+let AUTH=null;
+const hp=p=>hash("p:"+p,AUTH.salt),ha=(a,salt)=>hash("a:"+norm(a),salt);
+const fails=()=>{try{return JSON.parse(ls("bp_f")||'{"n":0,"u":0}')}catch(e){return{n:0,u:0}}};
+const waitMs=()=>Math.max(0,fails().u-Date.now());
+function miss(){const f=fails();f.n++;if(f.n>=3)f.u=Date.now()+Math.min(3600e3,15e3*2**(f.n-3));ls("bp_f",JSON.stringify(f))}
+const clearFails=()=>ls("bp_f",'{"n":0,"u":0}');
+const tooMany=()=>{const w=waitMs();return w>0?`Terlalu banyak percobaan salah. Coba lagi dalam ${Math.ceil(w/1000)} detik.`:""};
+
+/* ---------- state ---------- */
+const S={view:"home",q:"",sort:"new",mode:ls("bp_mode")||"grid",items:[],locked:true};
+const urls=new Map();let mediaEpoch=0,lbEpoch=0,previewUrl=null;
+function revokeMap(map){for(const o of map.values())if(o.u)URL.revokeObjectURL(o.u);map.clear()}
+function clearImageCaches(){++mediaEpoch;revokeMap(urls);revokeMap(murls)}
+// Pertahankan URL yang masih dipakai DOM; lepaskan sisanya setelah navigasi/render.
+function prunePhotoUrls(){const used=new Set();for(const el of document.querySelectorAll("[style]")){const bg=el.style.backgroundImage;if(bg)for(const u of bg.match(/blob:[^"'()]+/g)||[])used.add(u)}
+ for(const [key,o] of urls)if(!used.has(o.u)){URL.revokeObjectURL(o.u);urls.delete(key)}}
+function pruneMediaUrls(){const used=new Set([...document.querySelectorAll("#main [data-mid]")].map(el=>el.dataset.mid));for(const [id,o] of murls)if(!used.has(id)){if(o.u)URL.revokeObjectURL(o.u);murls.delete(id)}}
+function releasePreview(){if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl=null}}
+const photo=(r,big)=>{if(!r.foto)return"";const full=big||ORIG(),src=full?r.foto:(r.fotoT||r.foto),k=r.id+(full?":b":""),c=urls.get(k);if(c&&c.t===r.updatedAt)return c.u;if(c)URL.revokeObjectURL(c.u);const u=URL.createObjectURL(src);urls.set(k,{t:r.updatedAt,u});return u};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+function shrink(file,max=640){return new Promise((res,rej)=>{const i=new Image(),u=URL.createObjectURL(file);let settled=false;
+ const release=()=>{i.onload=i.onerror=null;URL.revokeObjectURL(u)};
+ const fail=x=>{if(settled)return;settled=true;release();rej(x)};
+ i.onload=()=>{if(settled)return;let c;try{const r=Math.min(1,max/Math.max(i.width,i.height));c=document.createElement("canvas");c.width=Math.round(i.width*r);c.height=Math.round(i.height*r);c.getContext("2d").drawImage(i,0,0,c.width,c.height);
+ const al=/^image\/(png|webp|gif|avif|svg)/.test(file.type);c.toBlob(b=>{if(settled)return;settled=true;release();c.width=c.height=0;res(b)},al?"image/webp":"image/jpeg",al?.9:.85)}catch(x){if(c)c.width=c.height=0;fail(x)}};
+ i.onerror=()=>fail(new Error("Foto tidak bisa dibaca"));i.src=u})}
+function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2400)}
+const L=$("#layer");
+function releaseLayer(){++lbEpoch;releasePreview();if(LB.u)URL.revokeObjectURL(LB.u);LB.u=null;LB.one=null;LB.ids=[];LB.i=0}
+function modal(html,cls=""){releaseLayer();L.innerHTML=`<div class="ov ${cls}" data-a="closeov"><div class="box" role="dialog" aria-modal="true">${html}</div></div>`;prunePhotoUrls();return $(".box",L)}
+const closeM=()=>{pendingRs=null;releaseLayer();L.innerHTML="";prunePhotoUrls()};
+
+/* ---------- layar kunci ---------- */
+function lockUI(m,ctx={}){
+const K=$("#lock");K.hidden=false;$("#app").hidden=true;
+const err=t=>{$("#e",K).textContent=t};
+const pinIn=(n,ph)=>`<input name="${n}" type="password" inputmode="numeric" pattern="[0-9]*" minlength="4" maxlength="8" placeholder="${ph}" autocomplete="off" required>`;
+const bind=fn=>{const f=$("form",K);f.onsubmit=async ev=>{ev.preventDefault();try{await fn(Object.fromEntries(new FormData(f)))}catch(x){err("Terjadi kesalahan: "+x.message)}}};
+const qa=(n,v)=>`<label>Pertanyaan ${n}</label><input type="text" name="q${n}" placeholder="${["Nama hewan peliharaan pertamaku?","Kota tempat aku pertama kali sekolah?","Makanan yang paling tidak aku suka?"][n-1]}" value="${esc(v?.q||"")}" required><input type="text" name="a${n}" placeholder="Jawaban" style="margin-top:6px" autocomplete="off" required>`;
+if(m==="setup1"){
+K.innerHTML=`<div class="box"><h2>Buat PIN</h2><p class="mu">PIN 4–8 angka untuk membuka Portal Biodata.</p><form>${pinIn("p","PIN")}<div style="height:8px"></div>${pinIn("c","Ulangi PIN")}<div class="err" id="e"></div><div class="acts"><button class="btn pr">Lanjut</button></div></form></div>`;
+bind(async d=>{if(!/^\d{4,8}$/.test(d.p))return err("PIN harus 4–8 angka.");if(d.p!==d.c)return err("PIN tidak sama.");lockUI("setup2",{pin:d.p})})}
+else if(m==="setup2"){
+K.innerHTML=`<div class="box"><h2>Pertanyaan pemulihan</h2><p class="mu">Tulis 3 pertanyaan sendiri. Kalau lupa PIN, kamu harus menjawab ketiganya dengan benar. Data tidak akan hilang.</p><form>${qa(1)}${qa(2)}${qa(3)}<div class="err" id="e"></div><div class="acts"><button class="btn pr">Simpan dan mulai</button></div></form></div>`;
+bind(async d=>{const salt=crypto.getRandomValues(new Uint8Array(16));AUTH={salt};AUTH.pin=await hp(ctx.pin);
+AUTH.qs=[];for(const n of[1,2,3])AUTH.qs.push({q:d["q"+n].trim(),h:await ha(d["a"+n],salt)});
+await Store.set("auth",AUTH);start()})}
+else if(m==="login"){
+K.innerHTML=`<div class="box"><h2>Portal Biodata</h2><p class="mu">Masukkan PIN untuk membuka.</p><form>${pinIn("p","PIN").replace('type="password"','type="password" class="big" autofocus')}<div class="err" id="e">${tooMany()}</div><div class="acts" style="justify-content:space-between"><button type="button" class="btn" data-a="forgot">Lupa PIN</button><button class="btn pr">Buka</button></div></form></div>`;
+bind(async d=>{const w=tooMany();if(w)return err(w);if(await hp(d.p)===AUTH.pin){clearFails();start()}else{miss();err(tooMany()||"PIN salah.");$("input",K).value=""}})}
+else if(m==="forgot"){
+K.innerHTML=`<div class="box"><h2>Lupa PIN</h2><p class="mu">Jawab ketiga pertanyaan ini.</p><form>${AUTH.qs.map((x,i)=>`<label data-u>${esc(x.q)}</label><input type="text" name="a${i}" autocomplete="off" required>`).join("")}<div class="err" id="e">${tooMany()}</div><div class="acts" style="justify-content:space-between"><button type="button" class="btn" data-a="tologin">Kembali</button><button class="btn pr">Lanjut</button></div></form></div>`;
+bind(async d=>{const w=tooMany();if(w)return err(w);let ok=true;for(let i=0;i<3;i++)if(await ha(d["a"+i],AUTH.salt)!==AUTH.qs[i].h)ok=false;
+if(ok){clearFails();lockUI("newpin")}else{miss();err(tooMany()||"Ada jawaban yang salah.")}})}
+else if(m==="newpin"){
+K.innerHTML=`<div class="box"><h2>Buat PIN baru</h2><form>${pinIn("p","PIN baru")}<div style="height:8px"></div>${pinIn("c","Ulangi PIN baru")}<div class="err" id="e"></div><div class="acts"><button class="btn pr">Simpan PIN</button></div></form></div>`;
+bind(async d=>{if(!/^\d{4,8}$/.test(d.p))return err("PIN harus 4–8 angka.");if(d.p!==d.c)return err("PIN tidak sama.");const nextAuth={...AUTH,pin:await hp(d.p)};await Store.set("auth",nextAuth);AUTH=nextAuth;toast("PIN diganti. Data tidak dihapus.");start()})}
+}
+function lock(manual=true){if(S.locked||!AUTH)return;if(busy){if(manual&&!lockPending){lockPending=true;toast("Aplikasi akan dikunci setelah proses selesai.")}return}
+ lockPending=false;flushSave();S.edit=false;S.locked=true;closeM();clearImageCaches();lockUI("login")}
+function start(){lockPending=false;S.locked=false;if(dirty.size)flushSave();if(!ls("bp_first"))ls("bp_first",Date.now());last=Date.now();$("#lock").hidden=true;$("#lock").innerHTML="";$("#app").hidden=false;render()}
+let last=Date.now();
+["pointerdown","keydown","scroll"].forEach(t=>addEventListener(t,()=>{last=Date.now()},{passive:true}));
+function chk(){const v=document.querySelector(".lb video");if(v&&!v.paused&&!v.ended)last=Date.now();const m=+(ls("bp_al")||5);if(!S.locked&&m>0&&Date.now()-last>=m*60000)lock(false)}
+let lastY=0;addEventListener("scroll",()=>{const y=scrollY;if(!UI2()||y<=80){document.body.classList.remove("hh");lastY=y;return}const dy=y-lastY;if(dy>10){document.body.classList.add("hh");lastY=y}else if(dy<-10){document.body.classList.remove("hh");lastY=y}},{passive:true});
+setInterval(chk,5000);document.addEventListener("visibilitychange",chk);
+
+/* ---------- tampilan utama ---------- */
+const NAV=[["home","Beranda","home"],["bio","Biodata Saya","user"],["draf","Draf","file"],["arsip","Arsip","box"]];
+const TITLE={home:"Biodata Saya",bio:"Biodata Saya",draf:"Draf",arsip:"Arsip",set:"Pengaturan"};
+const sorters={new:(a,b)=>b.updatedAt-a.updatedAt,old:(a,b)=>a.updatedAt-b.updatedAt,az:(a,b)=>a.nama.localeCompare(b.nama),za:(a,b)=>b.nama.localeCompare(a.nama)};
+const ini=n=>n.trim().split(/\s+/).slice(0,2).map(w=>Array.from(w)[0]||"").join("").toUpperCase();
+const tone=n=>[...n].reduce((a,c)=>a+c.charCodeAt(0),0)%5;
+const phx=r=>photo(r)?"":(UI2()?`<span class="in" data-u>${esc(ini(r.nama))}</span>`:ic("user"));
+const pht=r=>!photo(r)&&UI2()?` data-c="${tone(r.nama)}"`:"";
+function cardHtml(r){const p=photo(r);
+return `<article class="card" data-a="open" data-id="${r.id}" tabindex="0"><div class="ph"${p?` style="background-image:url('${p}')"`:pht(r)}>${p?"":phx(r)}${r.status==="draf"?'<span class="tag">Draf</span>':""}</div><div class="nm"><span data-u>${esc(r.nama)}</span><button data-a="menu" data-id="${r.id}" aria-label="Menu biodata">${ic("pen")}</button></div></article>`}
+function section(list,canAdd,empty){
+const q=S.q.trim().toLowerCase(),f=list.filter(r=>!q||r.nama.toLowerCase().includes(q)).sort(sorters[S.sort]);
+const add=canAdd?`<button class="card add" data-a="add">${ic("plus")}Tambah Biodata</button>`:"";
+if(!f.length&&!canAdd)return `<div class="empty">${q?"Tidak ada biodata yang cocok dengan pencarian.":empty}</div>`;
+return `<div class="grid">${add}${f.map(cardHtml).join("")}</div>`}
+function rowHtml(r,wp){const p=photo(r),dt=new Date(r.updatedAt).toLocaleDateString(LOC(),{day:"numeric",month:"short"}),lb={aktif:"Aktif",draf:"Draf",arsip:"Arsip"}[r.status]||"";
+return `<article class="row2" data-a="open" data-id="${r.id}" tabindex="0"><div class="av"${p?` style="background-image:url('${p}')"`:` data-c="${tone(r.nama)}"`}>${p?"":`<span data-u>${esc(ini(r.nama))}</span>`}</div><div class="rt"><b data-u>${esc(r.nama)}</b><div class="sub"><span class="st s-${r.status}"><i></i>${lb}</span><span>Diperbarui ${dt}</span>${wp&&effG(r)?`<span data-u>${esc(gPath(effG(r)).map(g=>g.name).join(" › "))}</span>`:""}</div></div><button data-a="menu" data-id="${r.id}" aria-label="Menu biodata">${ic("dots")}</button></article>`}
+function G(){return S.groups||(S.groups=[])}
+function gById(id){return id?G().find(g=>g.id===id):null}
+function gKids(pid){return G().filter(g=>(g.parent||null)===(pid||null)).sort((a,b)=>a.name.localeCompare(b.name))}
+function gDesc(id,seen=new Set()){seen.add(id);for(const c of G())if(c.parent===id&&!seen.has(c.id))gDesc(c.id,seen);return[...seen]}
+function gPath(id){const p=[];let g=gById(id),n=0;while(g&&n++<50){p.unshift(g);g=gById(g.parent)}return p}
+function effG(r){return r.gid&&gById(r.gid)?r.gid:null}
+function gCount(id){const ids=gDesc(id);return S.items.filter(r=>r.status!=="arsip"&&ids.includes(effG(r))).length}
+async function saveGroups(){try{await Store.set("groups",G())}catch(x){S.groups=(await Store.get("groups"))||[];render();throw x}}
+function gOpts(sel,excl,rootLabel){const out=[`<option value="">${rootLabel||"Tanpa grup"}</option>`];const walk=(pid,d)=>{for(const g of gKids(pid)){if(excl&&excl.includes(g.id))continue;out.push(`<option data-u value="${g.id}"${g.id===sel?" selected":""}>${"— ".repeat(d)}${esc(g.name)}</option>`);walk(g.id,d+1)}};walk(null,0);return out.join("")}
+function gphoto(g){if(!g.cover)return"";const src=ORIG()?g.cover:(g.coverT||g.cover),k="g:"+g.id+(ORIG()?":b":""),c=urls.get(k);if(c&&c.t===g.ct)return c.u;if(c)URL.revokeObjectURL(c.u);const u=URL.createObjectURL(src);urls.set(k,{t:g.ct,u});return u}
+function fcover(id){const gg=gById(id);if(gg&&gg.cover)return `<div class="mos m1"><i style="background-image:url('${gphoto(gg)}')"></i></div>`;
+const ids=gDesc(id),ph=S.items.filter(r=>r.status!=="arsip"&&r.foto&&ids.includes(effG(r))).slice(0,4);
+if(!ph.length)return `<div class="fi" data-c="${tone(gById(id).name)}">${ic("folder")}</div>`;
+return `<div class="mos m${ph.length}">${ph.map(r=>`<i style="background-image:url('${photo(r)}')"></i>`).join("")}</div>`}
+function foldHtml(g){const n=gCount(g.id),k=G().filter(x=>x.parent===g.id).length;
+return `<article class="fold" data-a="gopen" data-id="${g.id}" tabindex="0"><div class="fcov">${fcover(g.id)}<button class="dots" data-a="gmenu" data-id="${g.id}" aria-label="Menu grup">${ic("dots")}</button></div><div class="fn"><b data-u>${esc(g.name)}</b><span class="mu">${k?`${n} biodata · ${k} grup`:`${n} biodata`}</span></div></article>`}
+function gItems(its,vw,q){return vw==="cards"?`<div class="deck">${its.map(r=>slideHtml(r)).join("")}</div><div class="cnt2" id="cnt" aria-live="polite">1 / ${its.length}</div>`:vw==="list"?`<div class="rows">${its.map(r=>rowHtml(r,!!q)).join("")}</div>`:`<div class="grid">${its.map(r=>tileHtml(r)).join("")}</div>`}
+function gbody(cur,q,vw,tab){
+if(tab&&tab!=="all"){const its=S.items.filter(r=>r.status===tab&&(!q||r.nama.toLowerCase().includes(q.toLowerCase()))).sort(sorters[S.sort]);
+if(!its.length)return `<div class="empty">${q?"Tidak ada hasil.":tab==="draf"?"Belum ada draf. Saat membuat biodata, centang “Simpan sebagai draf”.":"Arsip kosong. Biodata yang diarsipkan muncul di sini."}</div>`;
+return `<div class="gh"><span>${tab==="draf"?"Draf":"Arsip"} <small class="mu">${its.length}</small></span></div>`+gItems(its,vw,true)}
+const ql=q.toLowerCase();let kids,its;
+if(q){kids=G().filter(g=>g.name.toLowerCase().includes(ql)).sort((a,b)=>a.name.localeCompare(b.name));its=S.items.filter(r=>r.status!=="arsip"&&r.nama.toLowerCase().includes(ql))}
+else{kids=gKids(cur);its=S.items.filter(r=>r.status!=="arsip"&&effG(r)===cur)}
+its.sort(sorters[S.sort]);
+const hd=(t,n,btn)=>`<div class="gh"><span>${t}${n!=null?` <small class="mu">${n}</small>`:""}</span>${btn||""}</div>`;
+let h="";
+if(q){if(!kids.length&&!its.length)return `<div class="empty">Tidak ada hasil.</div>`;
+if(kids.length)h+=hd("Grup",kids.length)+`<div class="fgrid">${kids.map(g=>foldHtml(g)).join("")}</div>`;
+if(its.length)h+=hd("Biodata",its.length)+gItems(its,vw,q);
+return h}
+h+=hd("Grup",null,`<button class="pillbtn" data-a="gnew">+ Grup baru</button>`);
+h+=kids.length?`<div class="fgrid">${kids.map(g=>foldHtml(g)).join("")}</div>`:`<p class="mu hint">${cur?"Belum ada sub-grup.":"Belum ada grup. Buat grup untuk mulai merapikan biodata."}</p>`;
+if(its.length)h+=hd(cur?"Biodata":"Tanpa grup",its.length)+gItems(its,vw,q);
+else if(cur)h+=hd("Biodata",0)+`<p class="mu hint">Belum ada biodata di grup ini. Tekan + untuk menambah, atau pindahkan lewat menu titik tiga biodata.</p>`;
+return h}
+function renderGroups(m,keep){
+if(S.gid&&!gById(S.gid))S.gid=null;
+const cur=S.gid||null,vw=ls("bp_v2view")||(ls("bp_v2all")==="1"?"list":"cards"),q=S.q.trim(),tab=cur?"all":(S.gtab||"all");
+m.className="v2l";
+const lst=keep&&$("#lst",m);if(lst){lst.innerHTML=gbody(cur,q,vw,tab);return}
+const so=[["new","Terbaru"],["old","Terlama"],["az","Nama A–Z"],["za","Nama Z–A"]];
+const vs=[["cards","cards","Kartu geser"],["grid","grid","Tampilan kotak"],["list","list","Tampilan daftar"]].map(v=>`<button data-a="view2" data-m="${v[0]}" aria-pressed="${vw===v[0]}" aria-label="${v[2]}">${ic(v[1])}</button>`).join("");
+const path=gPath(cur);
+const cnt=st=>S.items.filter(r=>r.status===st).length;
+const crumbs=`<button class="chip" data-a="gnav" data-id="" aria-selected="${!cur&&tab==="all"}">Semua</button>`+(cur?"":`<button class="chip" data-a="gtab" data-v="draf" aria-selected="${tab==="draf"}">Draf<small>${cnt("draf")}</small></button><button class="chip" data-a="gtab" data-v="arsip" aria-selected="${tab==="arsip"}">Arsip<small>${cnt("arsip")}</small></button>`)+path.map((g,i)=>`<i class="sep">›</i><button class="chip" data-a="gnav" data-id="${g.id}" aria-selected="${i===path.length-1}"><span data-u>${esc(g.name)}</span></button>`).join("");
+m.innerHTML=bannerHtml()+`<div class="v2q"><div class="bar"><div class="grow">${ic("search")}<input type="text" id="q" placeholder="Cari biodata…" value="${esc(S.q)}" aria-label="Cari biodata"></div></div><div class="vseg" role="group" aria-label="Mode tampilan">${vs}</div></div><div class="v2c"><div class="chips">${crumbs}</div><button class="iconb on" data-a="nav" data-v="grup" aria-label="Grup">${ic("folder")}</button><label class="iconb" aria-label="Urutkan">${ic("sort")}<select id="so" aria-label="Urutkan">${so.map(o=>`<option value="${o[0]}" ${S.sort===o[0]?"selected":""}>Urutkan: ${o[1]}</option>`).join("")}</select></label></div><div id="lst">${gbody(cur,q,vw,tab)}</div>`}
+function tileHtml(r){const p=photo(r),lb={aktif:"Aktif",draf:"Draf",arsip:"Arsip"}[r.status]||"";
+return `<article class="card tile" data-a="open" data-id="${r.id}" tabindex="0"><div class="ph"${p?` style="background-image:url('${p}')"`:pht(r)}>${p?"":phx(r)}<span class="st s-${r.status}"><i></i>${lb}</span><button class="dots" data-a="menu" data-id="${r.id}" aria-label="Menu biodata">${ic("dots")}</button></div><div class="nm"><span data-u>${esc(r.nama)}</span></div></article>`}
+function slideHtml(r){const p=photo(r),dt=new Date(r.updatedAt).toLocaleDateString(LOC(),{day:"numeric",month:"short"}),lb={aktif:"Aktif",draf:"Draf",arsip:"Arsip"}[r.status]||"";
+return `<article class="slide" data-a="open" data-id="${r.id}" tabindex="0"><div class="pic"${p?` style="background-image:url('${p}')"`:` data-c="${tone(r.nama)}"`}>${p?"":`<span class="in" data-u>${esc(ini(r.nama))}</span>`}</div><button class="dots" data-a="menu" data-id="${r.id}" aria-label="Menu biodata">${ic("dots")}</button><div class="cap"><span class="st s-${r.status}"><i></i>${lb}</span><b data-u>${esc(r.nama)}</b><span class="sm">Diperbarui ${dt}</span></div></article>`}
+function renderV2(m,keep){
+const a=S.items.filter(r=>r.status==="aktif"),d=S.items.filter(r=>r.status==="draf"),z=S.items.filter(r=>r.status==="arsip");
+const cur=S.view==="draf"?"draf":S.view==="arsip"?"arsip":"home",list=cur==="draf"?d:cur==="arsip"?z:a,vw=ls("bp_v2view")||(ls("bp_v2all")==="1"?"list":"cards");
+const found=()=>{const q=S.q.trim().toLowerCase();return list.filter(r=>!q||r.nama.toLowerCase().includes(q)).sort(sorters[S.sort])};
+const body=f=>{const q=S.q.trim();
+if(!f.length){if(!q&&cur==="home")return `<button class="slide addc" data-a="add"><span class="pl">${ic("plus")}</span>Buat biodata pertama</button>`;
+return `<div class="empty">${q?"Tidak ada biodata yang cocok dengan pencarian.":{home:"",draf:"Belum ada draf. Saat membuat biodata, centang “Simpan sebagai draf”.",arsip:"Arsip kosong. Biodata yang diarsipkan muncul di sini."}[cur]}</div>`}
+if(vw==="grid")return `<div class="grid">${f.map(tileHtml).join("")}</div>`;
+return f.map(r=>vw==="list"?rowHtml(r):slideHtml(r)).join("")};
+m.className="v2l";
+const f=found(),lst=keep&&$("#lst",m);
+if(lst){lst.innerHTML=body(f);lst.scrollLeft=0;const c=$("#cnt");if(c){c.textContent=f.length?`1 / ${f.length}`:"";c.hidden=vw!=="cards"||!f.length}return}
+const so=[["new","Terbaru"],["old","Terlama"],["az","Nama A–Z"],["za","Nama Z–A"]];
+const chips=[["home","Aktif",a.length],["draf","Draf",d.length],["arsip","Arsip",z.length]].map(t=>`<button class="chip" role="tab" aria-selected="${cur===t[0]}" data-a="tab2" data-v="${t[0]}">${t[1]}<small>${t[2]}</small></button>`).join("");
+const vs=[["cards","cards","Kartu geser"],["grid","grid","Tampilan kotak"],["list","list","Tampilan daftar"]].map(v=>`<button data-a="view2" data-m="${v[0]}" aria-pressed="${vw===v[0]}" aria-label="${v[2]}">${ic(v[1])}</button>`).join("");
+m.innerHTML=bannerHtml()+`<div class="v2q"><div class="bar"><div class="grow">${ic("search")}<input type="text" id="q" placeholder="Cari biodata…" value="${esc(S.q)}" aria-label="Cari biodata"></div></div><div class="vseg" role="group" aria-label="Mode tampilan">${vs}</div></div><div class="v2c"><div class="chips" role="tablist">${chips}</div><button class="iconb" data-a="nav" data-v="grup" aria-label="Grup">${ic("folder")}</button><label class="iconb" aria-label="Urutkan">${ic("sort")}<select id="so" aria-label="Urutkan">${so.map(o=>`<option value="${o[0]}" ${S.sort===o[0]?"selected":""}>Urutkan: ${o[1]}</option>`).join("")}</select></label></div><div id="lst" class="${vw==="cards"?"deck":vw==="list"?"rows":""}">${body(f)}</div><div class="cnt2" id="cnt" aria-live="polite"${vw!=="cards"||!f.length?" hidden":""}>${f.length?`1 / ${f.length}`:""}</div>`}
+function render(keep){if(S.locked)return;++mediaEpoch;try{renderPage(keep)}finally{prunePhotoUrls();pruneMediaUrls()}}
+function renderPage(keep){
+if(!UI2()&&S.view==="grup")S.view="home";
+const nav=(c)=>NAV.map(n=>`<button class="nv ${c}" data-a="nav" data-v="${n[0]}" ${S.view===n[0]?'aria-current="page"':""}>${ic(n[2])}${n[1]}</button>`).join("");
+$("#side").innerHTML=nav("")+`<div class="sp"><button class="nv" data-a="nav" data-v="set" ${S.view==="set"?'aria-current="page"':""}>${ic("gear")}Pengaturan</button></div>`;
+$("#bot").innerHTML=nav("")+`<button class="nv" data-a="nav" data-v="set" ${S.view==="set"?'aria-current="page"':""}>${ic("gear")}Setelan</button>`;
+const m=$("#main");
+{const lt=$("#lt");if(lt){const t=UI2()?(S.view==="set"?"Pengaturan":S.detail?"Portal Biodata":S.view==="grup"?(gById(S.gid)?gById(S.gid).name:"Grup"):TITLE[S.view==="draf"?"draf":S.view==="arsip"?"arsip":"home"]):"PORTAL BIODATA";lt.toggleAttribute("data-u",UI2()&&S.view==="grup"&&!!gById(S.gid));if(lt.textContent!==t)lt.textContent=t}}
+if(UI2())$("#bot").innerHTML=S.detail?"":`<button class="nv" data-a="nav" data-v="home" aria-label="Beranda" ${S.view!=="set"&&S.view!=="grup"?'aria-current="page"':""}>${ic("home")}</button><button class="nv ad" data-a="add" aria-label="Buat biodata">${ic("plus")}</button><button class="nv" data-a="nav" data-v="set" aria-label="Pengaturan" ${S.view==="set"?'aria-current="page"':""}>${ic("gear")}</button>`;
+if(S.view==="set"){renderSet(m);return}
+if(S.detail){renderDetail(m);hydrate();return}
+if(UI2()&&S.view==="grup"){renderGroups(m,keep);return}
+if(UI2()){renderV2(m,keep);return}
+const a=S.items.filter(r=>r.status==="aktif"),d=S.items.filter(r=>r.status==="draf"),z=S.items.filter(r=>r.status==="arsip");
+const so=[["new","Terbaru"],["old","Terlama"],["az","Nama A–Z"],["za","Nama Z–A"]];
+let h=bannerHtml()+`<h1 class="t">${TITLE[S.view]}</h1><div class="bar"><div class="grow">${ic("search")}<input type="text" id="q" placeholder="Cari biodata…" value="${esc(S.q)}" aria-label="Cari biodata"></div>
+<select id="so" aria-label="Urutkan">${so.map(s=>`<option value="${s[0]}" ${S.sort===s[0]?"selected":""}>Urutkan: ${s[1]}</option>`).join("")}</select>
+<div class="seg"><button class="btn ib" data-a="mode" data-m="grid" aria-pressed="${S.mode==="grid"}" aria-label="Tampilan kartu">${ic("grid")}</button><button class="btn ib" data-a="mode" data-m="list" aria-pressed="${S.mode==="list"}" aria-label="Tampilan daftar">${ic("list")}</button></div></div>`;const cut=h.length;
+if(S.view==="home"){h+=section(a,true,"");h+=`<h2 class="t">Draf Terakhir</h2>`+section(d,false,"Belum ada draf.")}
+else if(S.view==="bio")h+=section(a,true,"");
+else if(S.view==="draf")h+=section(d,false,"Belum ada draf. Saat membuat biodata, centang “Simpan sebagai draf”.");
+else h+=section(z,false,"Arsip kosong. Biodata yang diarsipkan muncul di sini.");
+m.className=S.mode==="list"?"list":"";const bar=keep&&$(".bar",m);if(bar){while(bar.nextSibling)bar.nextSibling.remove();bar.insertAdjacentHTML("afterend",h.slice(cut))}else m.innerHTML=h;
+}
+function renderSet(m){
+m.className="";const al=+(ls("bp_al")||5);
+m.innerHTML=`${UI2()?"":`<h1 class="t">Pengaturan</h1>`}
+<div class="set"><h3>Tampilan</h3><div class="row"><span>Tema</span><div class="seg"><button class="btn" data-a="theme" data-t="light" aria-pressed="${document.documentElement.dataset.theme!=="dark"}">Terang</button><button class="btn" data-a="theme" data-t="dark" aria-pressed="${document.documentElement.dataset.theme==="dark"}">Gelap</button></div></div>
+<div class="row"><span>Gaya tampilan</span><div class="seg"><button class="btn" data-a="ui" data-s="v1" aria-pressed="${!UI2()}">Klasik (v1)</button><button class="btn" data-a="ui" data-s="v2" aria-pressed="${UI2()}">Baru (v2)</button></div></div>
+${(()=>{const cur=ls("bp_acc")||ACCS[0][0];return UI2()?`<div class="row" style="flex-direction:column;align-items:flex-start;gap:10px"><span>Warna utama<br><small class="mu">Dipakai untuk tab aktif, tombol +, dan sekitarnya. Hanya di v2.</small></span><div class="sws">${ACCS.map(a=>`<button class="swb${cur===a[0]?" on":""}" data-a="acc" data-c="${a[0]}" style="background:${a[0]}" aria-label="${a[1]}"></button>`).join("")}<label class="swb cust${ACCS.some(a=>a[0]===cur)?"":" on"}" aria-label="Warna bebas"><input type="color" id="acc2" value="${cur}"></label></div><div class="hexr"><small class="mu">Atau ketik kode warna</small><input type="text" id="hexin" value="${cur.toUpperCase()}" maxlength="7" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="Kode warna"><button class="btn" data-a="hexok">Terapkan</button></div></div>`:""})()}
+<div class="row"><span>Kualitas gambar di kartu<br><small class="mu">Asli: lebih berat jika fotonya banyak.</small></span><div class="seg"><button class="btn" data-a="qual" data-s="0" aria-pressed="${!ORIG()}">Pratinjau (hemat)</button><button class="btn" data-a="qual" data-s="1" aria-pressed="${ORIG()}">Asli</button></div></div>
+<div class="row"><span>Bahasa</span><select id="lg" style="width:auto" aria-label="Language"><option value="en" ${LANG==="en"?"selected":""}>English</option><option value="id" ${LANG==="id"?"selected":""}>Bahasa Indonesia</option></select></div></div>
+<div class="set"><h3>Keamanan</h3>
+<div class="row"><span>Kunci sekarang</span><button class="btn" data-a="lock">Kunci</button></div>
+<div class="row"><span>Kunci otomatis</span><select id="al" style="width:auto" aria-label="Kunci otomatis">${[[1,"1 menit"],[5,"5 menit"],[15,"15 menit"],[0,"Mati"]].map(o=>`<option value="${o[0]}" ${al===o[0]?"selected":""}>${o[1]}</option>`).join("")}</select></div>
+<div class="row"><span>Ganti PIN</span><button class="btn" data-a="chpin">Ganti</button></div>
+<div class="row"><span>Ubah pertanyaan pemulihan</span><button class="btn" data-a="chq">Ubah</button></div></div>
+<div class="set"><h3>Backup</h3><div class="row"><span class="mu" id="bkinfo">${ls("bp_bk")?"Backup terakhir: "+new Date(+ls("bp_bk")).toLocaleDateString(LOC(),{day:"numeric",month:"long",year:"numeric"}):"Belum pernah backup"}</span><button class="btn pr" data-a="backup">Backup sekarang</button></div>
+<div class="row"><span>Pulihkan dari backup</span><label class="btn" style="margin:0;color:var(--tx)">Pilih file<input type="file" accept=".zip,application/zip" hidden data-rs></label></div></div>
+<div class="set"><h3>Penyimpanan</h3><div class="row"><span id="usage" class="mu">Menghitung…</span><button class="btn" data-a="persist">Lindungi data</button></div>
+<div class="row"><span>Perbarui pratinjau foto<br><small class="mu">File asli tidak diubah.</small></span><button class="btn" data-a="rethumb">Perbarui</button></div>
+<p class="mu" style="font-size:14px">Data tersimpan di browser HP ini saja, jadi simpan backup secara berkala. Hasil backup berupa file .zip yang foto dan videonya bisa dibuka biasa.</p></div>
+<div class="set"><h3>Hapus data</h3>
+<div class="row"><span>Hapus semua biodata<br><small class="mu">PIN dan pengaturan tetap ada.</small></span><button class="btn dg" data-a="rs1">Hapus</button></div>
+<div class="row"><span>Reset total<br><small class="mu">Menghapus semuanya termasuk PIN. Aplikasi kembali seperti baru.</small></span><button class="btn dg" data-a="rs2">Reset</button></div></div>`;
+if(navigator.storage&&navigator.storage.estimate)navigator.storage.estimate().then(e=>{const u=$("#usage");if(u)u.textContent=`Terpakai ${(e.usage/1048576).toFixed(1)} MB dari ${(e.quota/1048576).toFixed(0)} MB`})}
+
+/* ---------- halaman detail ---------- */
+const BT={field:"Field",text:"Judul & deskripsi",list:"Daftar",date:"Tanggal",link:"Kontak/Link",tag:"Tag",timeline:"Timeline",gallery:"Galeri"};
+const TPL={pribadi:["Data pribadi",[["field","Tempat lahir"],["date","Tanggal lahir"],["field","Alamat"]]],pendidikan:["Pendidikan",[["timeline","Pendidikan"]]],kontak:["Kontak",[["link","Telepon"],["link","Email"],["link","Instagram"]]]};
+const mkb=(type,label="")=>({id:uid(),type,label,value:"",items:[]});
+function openDetail(id){S.detail=id;S.edit=false;render();scrollTo(0,0)}
+let svT,saveChain=Promise.resolve(),saveState="Tersimpan";const dirty=new Map();
+function saveStatus(t){saveState=t;const el=$("#save-status");if(el)el.textContent=t}
+function markDirty(r){if(!r)return;r.updatedAt=Date.now();dirty.set(r.id,{r,rev:Symbol()});saveStatus("Menyimpan…")}
+function queueSave(){markDirty(byId(S.detail));clearTimeout(svT);svT=setTimeout(flushSave,150)}
+function flushSave(){saveNow().catch(reportError)}
+function saveNow(force=false){clearTimeout(svT);if(force)markDirty(byId(S.detail));if(!dirty.size)return saveChain.catch(()=>{});
+ const run=async()=>{for(const [id,d] of [...dirty]){try{await Store.put(d.r);if(dirty.get(id)===d)dirty.delete(id)}catch(x){saveStatus("Gagal menyimpan — coba lagi");throw x}}saveStatus(dirty.size?"Menyimpan…":"Tersimpan")};
+ const next=saveChain.catch(()=>{}).then(run);saveChain=next;return next}
+addEventListener("beforeunload",e=>{if(dirty.size||busy){e.preventDefault();e.returnValue=""}});
+addEventListener("pagehide",flushSave);document.addEventListener("visibilitychange",()=>{if(document.hidden)flushSave()});
+document.addEventListener("change",e=>{if(e.target.matches("[data-b][data-f]"))flushSave()});
+function reportError(x){console.error(x);toast("Terjadi kesalahan: "+(x?.name==="QuotaExceededError"?T("Penyimpanan penuh"):x?.message||String(x)))}
+addEventListener("unhandledrejection",e=>{e.preventDefault();reportError(e.reason)});
+
+function linkOf(v){if(/^[\w.+-]+@[\w-]+\.[\w.]+$/.test(v))return"mailto:"+v;if(/^\+?[\d\s\-()]{6,}$/.test(v))return"tel:"+v.replace(/[^\d+]/g,"");if(/^https?:\/\//.test(v))return v;if(/^[\w-]+\.[a-z]{2,}(\/|$)/i.test(v))return"https://"+v;return""}
+function bView(b){if(b.type==="gallery")return gView(b);const v=(b.value||"").trim(),l=esc(b.label||""),ln=v.split("\n").map(s=>s.trim()).filter(Boolean),hd=l?`<h3>${l}</h3>`:"";
+if(b.type==="field")return `<div class="bk f"><span class="mu">${l}</span><span>${esc(v)||"—"}</span></div>`;
+if(b.type==="text")return `<div class="bk">${hd}<p class="pre">${esc(v)||"—"}</p></div>`;
+if(b.type==="list")return `<div class="bk">${hd}${ln.length?`<ul>${ln.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"—"}</div>`;
+if(b.type==="date"){const d=new Date(v+"T00:00:00");return `<div class="bk f"><span class="mu">${l}</span><span>${v?(isNaN(d)?esc(v):d.toLocaleDateString(LOC(),{day:"numeric",month:"long",year:"numeric"})):"—"}</span></div>`}
+if(b.type==="link"){const h=linkOf(v);return `<div class="bk f"><span class="mu">${l}</span><span>${h?`<a href="${esc(h)}" target="_blank" rel="noopener noreferrer">${esc(v)}</a>`:esc(v)||"—"}</span></div>`}
+if(b.type==="tag"){const t=v.split(",").map(s=>s.trim()).filter(Boolean);return `<div class="bk">${hd}<div class="chips">${t.length?t.map(x=>`<span class="chip">${esc(x)}</span>`).join(""):"—"}</div></div>`}
+return `<div class="bk">${hd}${ln.length?`<div class="tl">${ln.map(x=>{const i=x.indexOf("|");return i<0?`<span></span><span>${esc(x)}</span>`:`<b>${esc(x.slice(0,i).trim())}</b><span>${esc(x.slice(i+1).trim())}</span>`}).join("")}</div>`:"—"}</div>`}
+function bEdit(b){if(b.type==="gallery")return gEdit(b);const ph={list:"Satu poin per baris",tag:"Pisahkan dengan koma",timeline:"Satu baris: periode | keterangan"}[b.type]||"Isi",at=`data-b="${b.id}" data-f="value" placeholder="${ph}"`;
+const ctl=["text","list","timeline"].includes(b.type)?`<textarea rows="3" ${at}>${esc(b.value)}</textarea>`:`<input type="${b.type==="date"?"date":"text"}" ${at} value="${esc(b.value)}">`;
+return `<div class="bk"><div class="bty">${esc(BT[b.type])}</div><input type="text" data-b="${b.id}" data-f="label" value="${esc(b.label)}" placeholder="${b.type==="text"?"Judul":"Label"}" style="margin:4px 0 6px">${ctl}<div class="be"><button class="btn ib" data-a="up" data-b="${b.id}" aria-label="Naikkan">↑</button><button class="btn ib" data-a="down" data-b="${b.id}" aria-label="Turunkan">↓</button><button class="btn ib dg" data-a="delbk" data-b="${b.id}" aria-label="Hapus blok" style="margin-left:auto">✕</button></div></div>`}
+function renderDetail(m){
+const r=byId(S.detail);if(!r){S.detail=null;render();return}
+r.blocks=r.blocks||[];m.className="";const p=photo(r,true),ed=S.edit;
+m.innerHTML=`<div class="dh"><button class="btn" data-a="back">‹ Kembali</button><button class="btn ${ed?"pr":""}" data-a="toggle">${ed?"Selesai":"Edit"}</button></div>
+<div class="prof"><div class="ph"${p?` style="background-image:url('${p}')" data-a="viewp" role="button" tabindex="0" aria-label="Lihat foto asli"`:pht(r)}>${p?"":phx(r)}</div><div><h1 class="t" data-u>${esc(r.nama)}</h1>${ed?`<button class="btn" data-a="edit" data-id="${r.id}" style="margin-top:8px">${ic("pen")}Ubah nama dan foto</button>`:""}</div></div>
+${r.blocks.length?r.blocks.map(b=>ed?bEdit(b):`<div${b.type==="gallery"?"":" data-u"}>${bView(b)}</div>`).join(""):`<div class="empty" style="max-width:640px">${ed?"Belum ada blok. Tekan Tambah blok di bawah.":"Biodata ini masih kosong. Tekan Edit untuk mengisi."}</div>`}
+${ed?`<div id="save-status" class="mu" role="status" style="margin:8px 0;font-size:13px">${saveState}</div><button class="btn pr" data-a="addblock" style="margin-top:6px">${ic("plus")}Tambah blok</button>`:""}`}
+async function push(a){const r=byId(S.detail);r.blocks.push(...a);closeM();await saveNow(true);render()}
+async function mv(id,d){const bl=byId(S.detail).blocks,i=bl.findIndex(b=>b.id===id),j=i+d;if(j<0||j>=bl.length)return;[bl[i],bl[j]]=[bl[j],bl[i]];await saveNow(true);render()}
+const DA={
+back:async()=>{await saveNow();S.detail=null;S.edit=false;render();scrollTo(0,0)},
+toggle:async()=>{await saveNow();S.edit=!S.edit;render()},
+addblock:()=>modal(`<h2>Tambah blok</h2><div style="height:10px"></div>${Object.entries(BT).map(([k,v])=>`<button class="nv" data-a="addtype" data-k="${k}">${esc(v)}</button>`).join("")}<p class="mu" style="margin:12px 0 6px">Template cepat</p>${Object.entries(TPL).map(([k,v])=>`<button class="nv" data-a="addtpl" data-k="${k}">${v[0]}</button>`).join("")}`,"sheet"),
+addtype:t=>push([mkb(t.dataset.k)]),
+addtpl:t=>push(TPL[t.dataset.k][1].map(x=>mkb(x[0],T(x[1])))),
+up:t=>mv(t.dataset.b,-1),down:t=>mv(t.dataset.b,1),
+delbk:t=>modal(`<h2>Hapus blok?</h2><p class="mu">Isi blok ini akan hilang.</p><div class="acts"><button class="btn" data-a="closeM">Batal</button><button class="btn dg" data-a="delbk2" data-b="${t.dataset.b}">Hapus</button></div>`),
+delbk2:async t=>{if(!beginBusy())return;try{await saveNow();const r=byId(S.detail),b=r?.blocks.find(x=>x.id===t.dataset.b);if(!b)return;const next={...r,blocks:r.blocks.filter(x=>x.id!==b.id),updatedAt:Date.now()};await commitMediaChange(next,{remove:b.items||[]});replaceItem(next);closeM();render()}finally{finishBusy()}}
+};
+document.addEventListener("scroll",e=>{const d=e.target;if(!d||!d.classList||!d.classList.contains("deck"))return;const c=d.children,w=c[0];if(!w)return;const st=c[1]?c[1].offsetLeft-w.offsetLeft:w.offsetWidth,i=Math.min(c.length-1,Math.max(0,Math.round(d.scrollLeft/st))),el=$("#cnt");if(el)el.textContent=(i+1)+" / "+c.length},true);
+document.addEventListener("input",e=>{const t=e.target;if(!t.dataset||!t.dataset.b||!S.detail)return;const b=byId(S.detail).blocks.find(x=>x.id===t.dataset.b);if(b){b[t.dataset.f]=t.value;queueSave()}});
+
+/* ---------- dialog ---------- */
+function formModal(r){
+let blob=null,thumb=null,seq=0;const b=modal(`<h2>${r?"Ubah biodata":"Biodata baru"}</h2><form id="bf"><div class="ph" id="pv" style="max-width:160px;margin:12px auto 0;${r&&photo(r)?`background-image:url('${photo(r)}')`:""}">${r&&photo(r)?"":ic("user")}</div>
+<div class="acts" style="justify-content:center;margin-top:8px"><label class="btn" style="margin:0;color:var(--tx)">${ic("cam")}Pilih foto<input type="file" id="fi" accept="image/*" hidden></label></div>
+<label for="nn">Nama lengkap</label><input type="text" id="nn" value="${r?esc(r.nama):""}" maxlength="80" required autocomplete="off">
+${UI2()&&G().length?`<label for="gs">Grup</label><select id="gs">${gOpts(r?effG(r):(S.view==="grup"?S.gid:null),null)}</select>`:""}
+${r?"":`<label style="display:flex;gap:8px;align-items:center;color:var(--tx)"><input type="checkbox" id="dr"> Simpan sebagai draf</label>`}
+<div class="err" id="be"></div><div class="acts"><button type="button" class="btn" data-a="closeM">Batal</button><button class="btn pr">Simpan</button></div></form>`);
+$("#fi",b).onchange=async e=>{const f=e.target.files[0];if(!f)return;const n=++seq,btn=$("#bf .btn.pr",b);btn.disabled=true;try{const t=await shrink(f,1280).catch(()=>null);if(n!==seq||!b.isConnected)return;blob=f;thumb=t;const pv=$("#pv",b);releasePreview();previewUrl=URL.createObjectURL(f);pv.innerHTML="";pv.style.backgroundImage=`url('${previewUrl}')`;prunePhotoUrls();$("#be",b).textContent=thumb?"":"Foto disimpan asli, tetapi browser ini tidak bisa menampilkannya."}catch(x){if(b.isConnected&&n===seq)$("#be",b).textContent=x.message}finally{if(b.isConnected&&n===seq)btn.disabled=false}};
+$("#bf",b).onsubmit=async e=>{e.preventDefault();const btn=$("#bf .btn.pr",b);if(btn.disabled)return;const nama=$("#nn",b).value.trim();if(!nama)return;const now=Date.now();
+const rec=r?{...r}:{id:uid(),status:$("#dr",b).checked?"draf":"aktif",createdAt:now,blocks:[]};
+rec.nama=nama;{const gs=$("#gs",b);if(gs)rec.gid=gs.value||null}if(blob){rec.foto=blob;rec.fotoT=thumb}rec.updatedAt=now;if(!beginBusy())return;btn.disabled=true;try{await Store.put(rec);await load();closeM();toast("Tersimpan")}catch(x){$("#be",b).textContent="Terjadi kesalahan: "+x.message;reportError(x)}finally{btn.disabled=false;finishBusy()}}}
+function sheet(r){
+const acts=[["edit","Ubah nama dan foto"]];
+if(r.status!=="aktif")acts.push(["to-aktif",r.status==="arsip"?"Pulihkan":"Jadikan aktif"]);
+if(r.status==="aktif")acts.push(["to-draf","Pindahkan ke draf"]);
+if(r.status!=="arsip")acts.push(["to-arsip","Arsipkan"]);
+if(UI2()&&G().length)acts.splice(1,0,["mvg","Pindahkan ke grup"]);
+modal(`<h2 data-u>${esc(r.nama)}</h2><div style="height:12px"></div>${acts.map(a=>`<button class="nv" data-a="${a[0]}" data-id="${r.id}">${a[1]}</button>`).join("")}<button class="nv dg" data-a="del" data-id="${r.id}" style="color:var(--dg)">Hapus permanen</button>`,"sheet")}
+function pinModal(){
+const b=modal(`<h2>Ganti PIN</h2><form><label>PIN lama</label><input type="password" name="o" inputmode="numeric" maxlength="8" required><label>PIN baru (4–8 angka)</label><input type="password" name="p" inputmode="numeric" maxlength="8" required><label>Ulangi PIN baru</label><input type="password" name="c" inputmode="numeric" maxlength="8" required><div class="err" id="e"></div><div class="acts"><button type="button" class="btn" data-a="closeM">Batal</button><button class="btn pr">Simpan</button></div></form>`);
+$("form",b).onsubmit=async ev=>{ev.preventDefault();const d=Object.fromEntries(new FormData(ev.target)),e=$("#e",b);const w=tooMany();if(w)return e.textContent=w;
+if(await hp(d.o)!==AUTH.pin){miss();return e.textContent=tooMany()||"PIN lama salah."}clearFails();
+if(!/^\d{4,8}$/.test(d.p))return e.textContent="PIN baru harus 4–8 angka.";if(d.p!==d.c)return e.textContent="PIN baru tidak sama.";
+const nextAuth={...AUTH,pin:await hp(d.p)};await Store.set("auth",nextAuth);AUTH=nextAuth;closeM();toast("PIN diganti")}}
+function qModal(){
+const b=modal(`<h2>Pertanyaan pemulihan</h2><form><label>PIN saat ini</label><input type="password" name="o" inputmode="numeric" maxlength="8" required>${[1,2,3].map(n=>`<label>Pertanyaan ${n}</label><input type="text" name="q${n}" value="${esc(AUTH.qs[n-1].q)}" required><input type="text" name="a${n}" placeholder="Jawaban baru" style="margin-top:6px" autocomplete="off" required>`).join("")}<div class="err" id="e"></div><div class="acts"><button type="button" class="btn" data-a="closeM">Batal</button><button class="btn pr">Simpan</button></div></form>`);
+$("form",b).onsubmit=async ev=>{ev.preventDefault();const d=Object.fromEntries(new FormData(ev.target)),e=$("#e",b);const w=tooMany();if(w)return e.textContent=w;
+if(await hp(d.o)!==AUTH.pin){miss();return e.textContent=tooMany()||"PIN salah."}clearFails();
+const salt=crypto.getRandomValues(new Uint8Array(16)),qs=[];for(const n of[1,2,3])qs.push({q:d["q"+n].trim(),h:await ha(d["a"+n],salt)});
+const nextAuth={salt,pin:await hash("p:"+d.o,salt),qs};await Store.set("auth",nextAuth);AUTH=nextAuth;closeM();toast("Pertanyaan diperbarui")}}
+
+/* ---------- aksi ---------- */
+const byId=id=>S.items.find(r=>r.id===id);
+function replaceItem(r){const i=S.items.findIndex(x=>x.id===r.id);if(i>=0)S.items[i]=r}
+async function load(){await saveNow();const items=await Store.all(),groups=(await Store.get("groups"))||[];S.items=items;S.groups=groups;render()}
+async function setStatus(id,status){const r={...byId(id),status,updatedAt:Date.now()};await Store.put(r);closeM();await load();toast("Dipindahkan")}
+document.addEventListener("click",async e=>{
+const t=e.target.closest("[data-a]");if(!t)return;const a=t.dataset.a,id=t.dataset.id;
+if(a==="lock"){lock();return}if(busy)return;
+if(a==="closeov"){if(e.target===t)closeM();return}
+e.stopPropagation&&0;
+if(a==="nav"){closeM();await saveNow();if(t.dataset.v==="grup"&&S.view==="grup"&&!S.detail){S.gid=null;S.gtab="all"}S.detail=null;S.edit=false;S.view=t.dataset.v;S.q="";render();scrollTo(0,0)}
+else if(a==="add"){await saveNow();formModal()}
+else if(a==="edit"){e.stopPropagation();await saveNow();closeM();formModal(byId(id))}
+else if(a==="menu"){e.stopPropagation();sheet(byId(id))}
+else if(a==="open")openDetail(id);
+else if(DA[a])await DA[a](t);
+else if(a==="mode"){S.mode=t.dataset.m;ls("bp_mode",S.mode);render()}
+else if(a==="closeM")closeM();
+else if(a==="forgot")lockUI("forgot");
+else if(a==="tologin")lockUI("login");
+else if(a==="to-aktif")await setStatus(id,"aktif");
+else if(a==="to-draf")await setStatus(id,"draf");
+else if(a==="to-arsip")await setStatus(id,"arsip");
+else if(a==="del"){const r=byId(id);modal(`<h2>Hapus permanen?</h2><p class="mu">“${esc(r.nama)}” akan dihapus dan tidak bisa dikembalikan. Pilih arsip kalau hanya ingin menyimpannya.</p><div class="acts"><button class="btn" data-a="closeM">Batal</button><button class="btn dg" data-a="del2" data-id="${id}">Hapus</button></div>`)}
+else if(a==="del2"){if(!beginBusy())return;try{await saveNow();const r=byId(id);if(!r)return;const remove=(r.blocks||[]).flatMap(b=>b.items||[]);await commitMediaChange(r,{remove,deleteRecord:true});S.items=S.items.filter(x=>x.id!==id);if(S.detail===id){S.detail=null;S.edit=false}closeM();render();toast("Dihapus")}finally{finishBusy()}}
+else if(a==="chpin")pinModal();
+else if(a==="chq")qModal();
+else if(a==="persist"){const ok=navigator.storage&&navigator.storage.persist?await navigator.storage.persist():false;toast(ok?"Data dilindungi dari pembersihan otomatis":"Browser belum mengizinkan perlindungan")}
+});
+document.addEventListener("keydown",e=>{if(busy)return;if(e.key==="Escape")closeM();if(e.key==="Enter"&&e.target.matches(".card[data-a=open],.row2[data-a=open],.slide[data-a=open]"))openDetail(e.target.dataset.id);else if(e.key==="Enter"&&e.target.matches(".gt[data-a],.fold[data-a],.ph[data-a=viewp]"))e.target.click();else if(e.key==="Enter"&&e.target.id==="hexin")DA.hexok();else if(e.key==="Enter"&&e.target.id==="gn")DA.gok()});
+document.addEventListener("input",e=>{if(e.target.id==="q"){S.q=e.target.value;render(true)}});
+document.addEventListener("change",e=>{if(e.target.id==="so"){S.sort=e.target.value;render()}if(e.target.id==="al")ls("bp_al",e.target.value);if(e.target.id==="acc2")setAcc(e.target.value);if(e.target.id==="rsc"){const g=$("#rsgo");if(g)g.disabled=!e.target.checked}});
+
+/* ---------- galeri ---------- */
+const murls=new Map(),LB={ids:[],i:0,u:null};
+async function mUrl(id,epoch=mediaEpoch){if(epoch!==mediaEpoch||S.locked)return null;if(murls.has(id))return murls.get(id);const m=await Store.mget(id);if(!m||epoch!==mediaEpoch||S.locked)return null;if(murls.has(id))return murls.get(id);const b=ORIG()&&m.kind==="foto"?m.blob:m.thumb,o={u:b?URL.createObjectURL(b):"",kind:m.kind};murls.set(id,o);return o}
+async function hydrate(){const epoch=mediaEpoch;for(const el of document.querySelectorAll("#main [data-mid]")){if(epoch!==mediaEpoch||S.locked)return;const o=await mUrl(el.dataset.mid,epoch);if(epoch!==mediaEpoch||S.locked)return;if(!o||!el.isConnected)continue;if(o.u)el.style.backgroundImage=`url('${o.u}')`;el.classList.toggle("v",o.kind==="video")}}
+function gView(b){const it=b.items||[];return `<div class="bk">${b.label?`<h3 data-u>${esc(b.label)}</h3>`:""}${it.length?`<div class="gal">${it.map((id,i)=>`<div class="gt" data-a="lb" data-b="${b.id}" data-mid="${id}" data-i="${i}" role="button" tabindex="0" aria-label="Buka media ${i+1}"></div>`).join("")}</div>`:"—"}</div>`}
+function gEdit(b){const it=b.items||[];return `<div class="bk"><div class="bty">Galeri</div><input type="text" data-b="${b.id}" data-f="label" value="${esc(b.label)}" placeholder="Judul galeri" style="margin:4px 0 8px"><div class="gal">${it.map(id=>`<div class="gt" data-a="mcap" data-b="${b.id}" data-mid="${id}" role="button" tabindex="0" aria-label="Atur media"></div>`).join("")}<label class="gt add2" aria-label="Tambah foto atau video">${ic("plus")}<input type="file" accept="image/*,video/*" multiple hidden data-up="${b.id}"></label></div><div class="mu" style="font-size:13px;margin-top:6px">Ketuk media untuk mengubah keterangan atau menghapus.</div><div class="be"><button class="btn ib" data-a="up" data-b="${b.id}" aria-label="Naikkan">↑</button><button class="btn ib" data-a="down" data-b="${b.id}" aria-label="Turunkan">↓</button><button class="btn ib dg" data-a="delbk" data-b="${b.id}" aria-label="Hapus blok" style="margin-left:auto">✕</button></div></div>`}
+function vthumb(f){return new Promise(res=>{const v=document.createElement("video"),u=URL.createObjectURL(f);v.muted=true;v.playsInline=true;v.preload="metadata";let settled=false,timer;
+ const done=b=>{if(settled)return;settled=true;clearTimeout(timer);v.onloadeddata=v.onseeked=v.onerror=null;v.removeAttribute("src");try{v.load()}catch(e){}URL.revokeObjectURL(u);res(b)};
+ const capture=()=>{try{const r=Math.min(1,320/Math.max(v.videoWidth,v.videoHeight)),c=document.createElement("canvas");c.width=Math.round(v.videoWidth*r);c.height=Math.round(v.videoHeight*r);c.getContext("2d").drawImage(v,0,0,c.width,c.height);c.toBlob(x=>{c.width=c.height=0;done(x)},"image/jpeg",.8)}catch(e){done(null)}};
+ v.onloadeddata=()=>{try{const at=Math.min(.5,(v.duration||1)/2);if(Math.abs(v.currentTime-at)<.001)capture();else v.currentTime=at}catch(e){done(null)}};
+ v.onseeked=capture;v.onerror=()=>done(null);timer=setTimeout(()=>done(null),8000);v.src=u})}
+async function addMedia(bid,files){if(busy)return;let r=byId(S.detail);const b=r&&r.blocks.find(x=>x.id===bid);files=files.filter(f=>/^(image|video)\//.test(f.type));if(!b||b.type!=="gallery"||!files.length)return toast("Pilih foto atau video");
+ if(!beginBusy())return;try{await saveNow();r=byId(r.id);toast(`Memproses ${files.length} file…`);let ok=0;
+ for(const f of files){try{const vid=f.type.startsWith("video/"),m={id:uid(),bid:r.id,kind:vid?"video":"foto",caption:"",createdAt:Date.now(),blob:f};
+ m.thumb=vid?await vthumb(f):await shrink(f,640).catch(()=>null);
+ const next={...r,updatedAt:Date.now(),blocks:r.blocks.map(x=>x.id===bid?{...x,items:[...(x.items||[]),m.id]}:x)};
+ await commitMediaChange(next,{add:[m]});replaceItem(next);r=next;ok++}catch(x){console.error(x);toast("Gagal memproses "+f.name)}}
+ render();if(ok)toast(`${ok} file ditambahkan`)}finally{finishBusy()}}
+async function lbShow(){const epoch=++lbEpoch,id=LB.ids[LB.i],m=LB.one||(id?await Store.mget(id):null);if(epoch!==lbEpoch||S.locked)return;if(!m)return closeM();releasePreview();const u=URL.createObjectURL(m.blob),old=LB.u;LB.u=u;
+L.innerHTML=`<div class="lb" data-a="closeov"><button class="lbx" data-a="closeM" aria-label="Tutup">✕</button><button class="lbs" data-a="lbsave">Simpan asli</button>${LB.ids.length>1?`<button class="lbn p" data-a="lbp" aria-label="Sebelumnya">‹</button><button class="lbn n" data-a="lbn" aria-label="Berikutnya">›</button>`:""}<div class="lbm">${m.kind==="video"?`<video src="${u}" controls playsinline autoplay></video>`:`<img src="${u}" alt="${esc(m.caption||T("Foto"))}">`}</div><div class="lbc"><span data-u>${esc(m.caption||"")}</span>${LB.one?"":`<span>${LB.i+1}/${LB.ids.length}</span>`}</div></div>`;
+if(old)URL.revokeObjectURL(old);const im=$(".lbm img",L);if(im)im.onerror=()=>{const p=document.createElement("p");p.textContent="Browser ini tidak bisa menampilkan file ini. Gunakan Simpan asli.";p.style.cssText="color:#fff;padding:24px;text-align:center";im.replaceWith(p)};lbGestures()}
+function lbGestures(){const el=$(".lb",L),img=$(".lbm img",L);if(!el)return;let s=1,x=0,y=0,d0=1,s0=1,sx=0,sy=0,x0=0,y0=0,lt=0,mv=0;const P=new Map();
+const ap=()=>{if(img)img.style.transform=`translate(${x}px,${y}px) scale(${s})`};
+const lim=()=>{if(!img)return;if(s<=1){x=y=0;return}const w=img.clientWidth*(s-1)/2,h=img.clientHeight*(s-1)/2;x=Math.max(-w,Math.min(w,x));y=Math.max(-h,Math.min(h,y))};
+const zoom=n=>{s=Math.max(1,Math.min(6,n));lim();ap()};
+const base=p=>{sx=p.x;sy=p.y;x0=x;y0=y};
+el.addEventListener("pointerdown",e=>{if(e.target.closest("button,video"))return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});mv=0;if(P.size===2){const[a,b]=[...P.values()];d0=Math.hypot(a.x-b.x,a.y-b.y)||1;s0=s}else base(P.get(e.pointerId))});
+el.addEventListener("pointermove",e=>{const p=P.get(e.pointerId);if(!p)return;p.x=e.clientX;p.y=e.clientY;mv=Math.max(mv,Math.hypot(p.x-sx,p.y-sy));
+if(P.size===2&&img){const[a,b]=[...P.values()];zoom(s0*Math.hypot(a.x-b.x,a.y-b.y)/d0)}else if(P.size===1&&s>1&&img){x=x0+p.x-sx;y=y0+p.y-sy;lim();ap()}});
+const up=e=>{const p=P.get(e.pointerId);if(!p)return;P.delete(e.pointerId);if(P.size>0){base([...P.values()][0]);return}
+const dx=p.x-sx,dy=p.y-sy;
+if(s<=1&&e.type==="pointerup"&&Math.abs(dx)>60&&Math.abs(dy)<80&&LB.ids.length>1){DA[dx<0?"lbn":"lbp"]();return}
+if(mv<10&&img&&e.type==="pointerup"){const n=Date.now();if(n-lt<300){zoom(s>1?1:2.5);lt=0}else lt=n}};
+el.addEventListener("pointerup",up);el.addEventListener("pointercancel",up);
+el.addEventListener("wheel",e=>{if(!img)return;e.preventDefault();zoom(s*(e.deltaY<0?1.15:.87))},{passive:false})}
+Object.assign(DA,{
+viewp:()=>{const r=byId(S.detail);if(!r||!r.foto)return;LB.ids=[];LB.i=0;LB.one={blob:r.foto,kind:"foto",caption:r.nama};lbShow()},
+lbsave:async()=>{try{const m=LB.one||await Store.mget(LB.ids[LB.i]);if(!m)return;const b=m.blob,nm=(b.name||((LB.one?m.caption:"media-"+m.id)+"."+extOf(b.type))).replace(/[\\/:*?"<>|]+/g,"_");await saveFile(nm,b)}catch(x){if(!(x&&x.code==="declined"))toast("Gagal menyimpan file")}},
+lb:t=>{LB.one=null;const b=byId(S.detail).blocks.find(x=>x.id===t.dataset.b);LB.ids=b.items.slice();LB.i=+t.dataset.i;lbShow()},
+lbn:()=>{if(LB.ids.length<2)return;LB.i=(LB.i+1)%LB.ids.length;lbShow()},
+lbp:()=>{if(LB.ids.length<2)return;LB.i=(LB.i-1+LB.ids.length)%LB.ids.length;lbShow()},
+mcap:async t=>{const epoch=mediaEpoch,id=t.dataset.mid,m=await Store.mget(id);if(!m||S.locked||epoch!==mediaEpoch||!t.isConnected)return;modal(`<h2>${m.kind==="video"?"Video":"Foto"}</h2><label for="mc">Keterangan</label><input type="text" id="mc" value="${esc(m.caption||"")}" maxlength="200"><div class="acts"><button class="btn dg" data-a="mdel" data-b="${t.dataset.b}" data-mid="${id}">Hapus</button><button class="btn" data-a="closeM">Batal</button><button class="btn pr" data-a="mcapok" data-mid="${id}">Simpan</button></div>`)},
+mcapok:async t=>{const caption=$("#mc")?.value.trim();if(caption===undefined||!beginBusy())return;try{const m=await Store.mget(t.dataset.mid);if(!m)return;await Store.mput({...m,caption});closeM();toast("Tersimpan")}finally{finishBusy()}},
+mdel:t=>modal(`<h2>Hapus media ini?</h2><p class="mu">Tidak bisa dikembalikan.</p><div class="acts"><button class="btn" data-a="closeM">Batal</button><button class="btn dg" data-a="mdel2" data-b="${t.dataset.b}" data-mid="${t.dataset.mid}">Hapus</button></div>`),
+mdel2:async t=>{if(!beginBusy())return;try{await saveNow();const id=t.dataset.mid,r=byId(S.detail),b=r?.blocks.find(x=>x.id===t.dataset.b);if(!b||!b.items.includes(id))return;const next={...r,updatedAt:Date.now(),blocks:r.blocks.map(x=>x.id===b.id?{...x,items:x.items.filter(y=>y!==id)}:x)};await commitMediaChange(next,{remove:[id]});replaceItem(next);closeM();render()}finally{finishBusy()}}
+});
+document.addEventListener("change",async e=>{const t=e.target;if(!busy&&t.dataset&&t.dataset.up){const fs=[...t.files];t.value="";await addMedia(t.dataset.up,fs)}});
+document.addEventListener("keydown",e=>{if(!$(".lb"))return;if(e.key==="ArrowRight")DA.lbn();if(e.key==="ArrowLeft")DA.lbp()});
+
+/* ---------- backup & restore ---------- */
+const DAY=864e5,extOf=t=>({"image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/gif":"gif","image/heic":"heic","video/mp4":"mp4","video/webm":"webm","video/quicktime":"mov","image/heif":"heif","image/avif":"avif","image/bmp":"bmp","video/3gpp":"3gp","video/x-matroska":"mkv","video/x-msvideo":"avi"}[t]||"bin");
+function bannerHtml(){if(!S.items.length||Date.now()<+(ls("bp_sn")||0))return"";const lb=+ls("bp_bk")||0,ref=lb||+ls("bp_first")||Date.now(),age=Math.floor((Date.now()-ref)/DAY);if(age<(lb?30:7))return"";
+return `<div class="bn"><span>${lb?`Sudah ${age} hari sejak backup terakhir.`:"Kamu belum pernah membuat backup."} Data hanya tersimpan di HP ini.</span><button class="btn pr" data-a="backup">Backup</button><button class="btn" data-a="snooze">Nanti</button></div>`}
+const crcT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+async function crc(blob){let c=-1;const rd=(blob.stream?blob.stream():new Response(blob).body).getReader();for(;;){const{done,value}=await rd.read();if(done)break;for(let i=0;i<value.length;i++)c=crcT[(c^value[i])&255]^(c>>>8)}return(~c)>>>0}
+async function makeZip(files){const parts=[],cd=[],te=new TextEncoder();let off=0;
+if(files.length>=65535)throw new Error("Backup terlalu besar untuk format ZIP ini");
+for(const f of files){const nm=te.encode(f.name),sz=f.blob.size;if(sz>=0xffffffff||off+30+nm.length+sz>=0xffffffff||nm.length>65535)throw new Error("Backup terlalu besar untuk format ZIP ini");const cr=await crc(f.blob);
+const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(12,0x21,true);h.setUint32(14,cr,true);h.setUint32(18,sz,true);h.setUint32(22,sz,true);h.setUint16(26,nm.length,true);
+parts.push(h.buffer,nm,f.blob);
+const c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(14,0x21,true);c.setUint32(16,cr,true);c.setUint32(20,sz,true);c.setUint32(24,sz,true);c.setUint16(28,nm.length,true);c.setUint32(42,off,true);
+cd.push(c.buffer,nm);off+=30+nm.length+sz}
+let cdl=0;for(const p of cd)cdl+=p.byteLength;if(off+cdl+22>=0xffffffff)throw new Error("Backup terlalu besar untuk format ZIP ini");
+const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cdl,true);e.setUint32(16,off,true);
+return new Blob([...parts,...cd,e.buffer],{type:"application/zip"})}
+async function saveFile(name,blob){
+const dl=window.claude&&window.claude.use?await window.claude.use("downloads").catch(()=>null):null;
+if(dl)return dl.save({filename:name,data:blob});
+const f=new File([blob],name,{type:blob.type||"application/octet-stream"});
+if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:name});return}catch(e){if(e&&e.name==="AbortError")throw{code:"declined"}}}
+const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
+let busy=false,lockPending=false;
+function beginBusy(){if(busy||S.locked)return false;busy=true;for(const el of [$("#main"),$("#side"),$("#bot"),L])el.inert=true;return true}
+function finishBusy(){busy=false;for(const el of [$("#main"),$("#side"),$("#bot"),L])el.inert=false;if(lockPending)lock();else chk()}
+function resetModal(full){const bk=+ls("bp_bk")||0,info=bk?"Backup terakhir: "+new Date(bk).toLocaleDateString(LOC(),{day:"numeric",month:"long",year:"numeric"}):"Belum pernah backup";
+modal(`<h2>${full?"Reset total aplikasi?":"Hapus semua biodata?"}</h2><p>${full?"Semua biodata, foto, video, PIN, pertanyaan pemulihan, dan pengaturan di browser ini akan dihapus permanen dan tidak bisa dikembalikan. Aplikasi kembali seperti baru.":"Semua biodata, foto, video, dan grup di browser ini akan dihapus permanen dan tidak bisa dikembalikan. PIN dan pengaturan tetap ada."}</p><p class="${bk?"mu":""}" ${bk?"":'style="color:var(--dg);font-weight:600"'}>${info}</p><div class="acts" style="margin-bottom:6px"><button class="btn pr" data-a="backup">Backup sekarang</button></div><label style="display:flex;gap:10px;align-items:flex-start;margin:14px 0"><input type="checkbox" id="rsc" style="width:20px;min-height:0;height:20px;margin-top:3px;flex:none"><span>Saya sudah melakukan backup dan paham data tidak bisa dikembalikan.</span></label><div class="acts"><button class="btn" data-a="closeM">Batal</button><button class="btn dg" id="rsgo" data-a="rs3" data-f="${full?1:0}" disabled>${full?"Reset sekarang":"Hapus semua"}</button></div>`)}
+DA.rs1=()=>resetModal(false);
+DA.rs2=()=>resetModal(true);
+DA.rs3=async t=>{if(!beginBusy())return;try{const full=t.dataset.f==="1";await saveNow();const db=await dbp;await new Promise((res,rej)=>{const t=db.transaction(["biodata","media","settings"],"readwrite");t.oncomplete=res;t.onabort=()=>rej(t.error||new Error("Transaksi dibatalkan"));t.objectStore("biodata").clear();t.objectStore("media").clear();const so=t.objectStore("settings");if(full)so.clear();else so.put({key:"groups",value:[]})});S.detail=null;S.edit=false;S.q="";S.groups=[];S.gid=null;
+clearImageCaches();
+try{if(full)Object.keys(localStorage).filter(k=>k.startsWith("bp_")).forEach(k=>localStorage.removeItem(k));else["bp_bk","bp_sn","bp_first"].forEach(k=>localStorage.removeItem(k))}catch(e){}
+if(full){location.reload();return}
+ls("bp_first",Date.now());closeM();S.items=[];S.view="home";await load();render();toast("Semua biodata dihapus")}catch(x){reportError(x)}finally{finishBusy()}};
+DA.qual=t=>{ls("bp_orig",t.dataset.s==="1"?"1":"0");clearImageCaches();render()};
+DA.rethumb=async()=>{if(!beginBusy())return;try{await saveNow();toast("Memperbarui pratinjau…");let n=0;for(const r of await Store.all()){if(r.foto){r.fotoT=await shrink(r.foto,1280).catch(()=>null);await Store.put(r);n++}for(const b of r.blocks||[])for(const id of b.items||[]){const m=await Store.mget(id);if(m&&m.kind==="foto"){const t=await shrink(m.blob,640).catch(()=>null);if(t){m.thumb=t;await Store.mput(m);n++}}}}
+clearImageCaches();await load();render();toast(`${n} pratinjau diperbarui`)}catch(x){reportError(x)}finally{finishBusy()}};
+async function doBackup(){if(!beginBusy())return;try{await saveNow();toast("Menyiapkan backup…");const items=await Store.all(),files=[],d={app:"portal-biodata",v:1,date:Date.now(),biodata:[],media:[],groups:[]};
+for(const r of items){const o={...r};delete o.foto;delete o.fotoT;if(r.foto){o.fotoFile="foto/"+r.id+"."+(({"image/png":"png","image/webp":"webp","image/gif":"gif","image/heic":"heic","image/heif":"heif","image/avif":"avif","image/bmp":"bmp"})[r.foto.type]||"jpg");files.push({name:o.fotoFile,blob:r.foto})}d.biodata.push(o);
+for(const b of r.blocks||[])for(const id of b.items||[]){const m=await Store.mget(id);if(!m)continue;const e={id:m.id,bid:m.bid,kind:m.kind,caption:m.caption||"",createdAt:m.createdAt,mime:m.blob.type,file:`media/${m.id}.${extOf(m.blob.type)}`};files.push({name:e.file,blob:m.blob});if(m.thumb){e.thumbFile=`thumbs/${m.id}.${extOf(m.thumb.type)==="bin"?"jpg":extOf(m.thumb.type)}`;files.push({name:e.thumbFile,blob:m.thumb})}d.media.push(e)}}
+for(const g of G()){const o={...g};delete o.cover;delete o.coverT;if(g.cover){o.coverFile="groups/"+g.id+"."+(({"image/png":"png","image/webp":"webp","image/gif":"gif","image/heic":"heic","image/heif":"heif","image/avif":"avif","image/bmp":"bmp"})[g.cover.type]||"jpg");files.push({name:o.coverFile,blob:g.cover})}d.groups.push(o)}
+files.unshift({name:"data.json",blob:new Blob([JSON.stringify(d)],{type:"application/json"})});
+const zip=await makeZip(files);await saveFile(`backup-biodata-${new Date().toISOString().slice(0,10)}.zip`,zip);
+ls("bp_bk",Date.now());toast("Backup tersimpan");render()}
+catch(x){toast(x&&x.code==="declined"?"Backup dibatalkan":"Backup gagal: "+((x&&x.message)||"tidak diketahui"))}finally{finishBusy()}}
+async function readZip(file){
+ const bad=()=>{throw new Error(T("Backup rusak"))}, n=file.size,base=Math.max(0,n-65557),tail=new DataView(await file.slice(base).arrayBuffer());let e=-1;
+ for(let i=tail.byteLength-22;i>=0;i--)if(tail.getUint32(i,true)===0x06054b50&&i+22+tail.getUint16(i+20,true)===tail.byteLength){e=i;break}
+ if(e<0)throw new Error(T("Bukan file backup yang valid"));
+ const cnt=tail.getUint16(e+10,true),cdl=tail.getUint32(e+12,true),cdo=tail.getUint32(e+16,true);
+ if(tail.getUint16(e+4,true)||tail.getUint16(e+6,true)||tail.getUint16(e+8,true)!==cnt||cnt===65535||cdo+cdl!==base+e||cnt*46>cdl)bad();
+ const cd=new DataView(await file.slice(cdo,cdo+cdl).arrayBuffer()),map=new Map(),td=new TextDecoder("utf-8",{fatal:true}),ranges=[];let p=0;
+ for(let i=0;i<cnt;i++){
+  if(p+46>cdl||cd.getUint32(p,true)!==0x02014b50)bad();
+  const flags=cd.getUint16(p+8,true),method=cd.getUint16(p+10,true),cr=cd.getUint32(p+16,true),sz=cd.getUint32(p+20,true),nl=cd.getUint16(p+28,true),xl=cd.getUint16(p+30,true),cl=cd.getUint16(p+32,true),lo=cd.getUint32(p+42,true);
+  if(method!==0||(flags&~0x800))throw new Error(T("Gunakan file backup buatan aplikasi ini"));
+  if(!nl||p+46+nl+xl+cl>cdl||sz!==cd.getUint32(p+24,true)||cd.getUint16(p+34,true)||lo+30>cdo)bad();
+  const name=td.decode(new Uint8Array(cd.buffer,p+46,nl));if(map.has(name))bad();
+  const h=new DataView(await file.slice(lo,lo+30).arrayBuffer());
+  if(h.getUint32(0,true)!==0x04034b50||h.getUint16(6,true)!==flags||h.getUint16(8,true)!==method||h.getUint32(14,true)!==cr||h.getUint32(18,true)!==sz||h.getUint32(22,true)!==sz||h.getUint16(26,true)!==nl)bad();
+  const st=lo+30+nl+h.getUint16(28,true);if(st+sz>cdo||td.decode(await file.slice(lo+30,lo+30+nl).arrayBuffer())!==name)bad();
+  const blob=file.slice(st,st+sz);if(await crc(blob)!==cr)bad();map.set(name,blob);ranges.push([lo,st+sz]);p+=46+nl+xl+cl;
+ }
+ if(p!==cdl)bad();ranges.sort((a,b)=>a[0]-b[0]);for(let i=1;i<ranges.length;i++)if(ranges[i][0]<ranges[i-1][1])bad();
+ return async name=>map.get(name)||null;
+}
+const okId=x=>typeof x==="string"&&/^[\w-]{1,64}$/.test(x),obj=x=>x!==null&&typeof x==="object"&&!Array.isArray(x);
+let pendingRs=null;
+const restoreAssert=(ok)=>{if(!ok)throw new Error(T("Struktur backup tidak valid"))};
+const imgMime=n=>({jpg:"image/jpeg",jpeg:"image/jpeg",png:"image/png",webp:"image/webp",gif:"image/gif",heic:"image/heic",heif:"image/heif",avif:"image/avif",bmp:"image/bmp"})[n.split(".").pop().toLowerCase()]||"image/jpeg";
+async function prepareRestore(file){
+ const get=await readZip(file),dj=await get("data.json");if(!dj)throw new Error(T("data.json tidak ada"));const d=JSON.parse(await dj.text());
+ if(!obj(d)||d.app!=="portal-biodata"||d.v!==1)throw new Error(T("Bukan backup Portal Biodata"));
+ restoreAssert(Array.isArray(d.biodata)&&Array.isArray(d.media)&&(d.groups===undefined||Array.isArray(d.groups)));
+ const items=[],media=[],groups=[],ids=new Set(),mids=new Set(),gids=new Set(),refs=new Map(),usedFiles=new Set(["data.json"]);
+ const required=async name=>{restoreAssert(typeof name==="string"&&!usedFiles.has(name));const b=await get(name);if(!b)throw new Error(T("File media backup tidak lengkap"));usedFiles.add(name);return b};
+ const stamp=x=>typeof x==="number"&&Number.isFinite(x)&&x>=0;
+ for(const r of d.biodata){restoreAssert(obj(r)&&okId(r.id)&&!ids.has(r.id)&&typeof r.nama==="string"&&["aktif","draf","arsip"].includes(r.status)&&stamp(r.createdAt)&&stamp(r.updatedAt)&&Array.isArray(r.blocks)&&(r.gid==null||okId(r.gid)));ids.add(r.id);
+ const o={id:r.id,nama:r.nama,status:r.status,createdAt:r.createdAt,updatedAt:r.updatedAt,gid:r.gid||null,blocks:[]};const bs=new Set();
+ for(const b of r.blocks){restoreAssert(obj(b)&&okId(b.id)&&!bs.has(b.id)&&Object.hasOwn(BT,b.type)&&typeof b.label==="string"&&typeof b.value==="string"&&Array.isArray(b.items));bs.add(b.id);restoreAssert(b.type==="gallery"||!b.items.length);
+ for(const id of b.items){restoreAssert(okId(id)&&!refs.has(id));refs.set(id,r.id)}o.blocks.push({id:b.id,type:b.type,label:b.label,value:b.value,items:b.items.slice()})}
+ if(r.fotoFile!=null){const b=await required(r.fotoFile);o.foto=new Blob([b],{type:imgMime(r.fotoFile)});o.fotoT=await shrink(o.foto,1280).catch(()=>null)}items.push(o)}
+ for(const m of d.media){restoreAssert(obj(m)&&okId(m.id)&&!mids.has(m.id)&&okId(m.bid)&&refs.get(m.id)===m.bid&&["foto","video"].includes(m.kind)&&typeof m.caption==="string"&&stamp(m.createdAt)&&typeof m.mime==="string");mids.add(m.id);
+ const b=await required(m.file),t=m.thumbFile==null?null:await required(m.thumbFile);media.push({id:m.id,bid:m.bid,kind:m.kind,caption:m.caption,createdAt:m.createdAt,blob:new Blob([b],{type:m.mime}),thumb:t?new Blob([t],{type:imgMime(m.thumbFile)}):null})}
+ restoreAssert(refs.size===mids.size);
+ for(const g of d.groups||[]){restoreAssert(obj(g)&&okId(g.id)&&!gids.has(g.id)&&typeof g.name==="string"&&(g.parent==null||okId(g.parent)));gids.add(g.id);const o={id:g.id,name:g.name,parent:g.parent||null,t:stamp(g.t)?g.t:0};if(g.coverFile!=null){const b=await required(g.coverFile);o.cover=new Blob([b],{type:imgMime(g.coverFile)});o.coverT=await shrink(o.cover,1280).catch(()=>null);o.ct=Date.now()}groups.push(o)}
+ return {items,media,groups,ids,mids};
+}
+async function commitRestore(data){const db=await dbp;return new Promise((resolve,reject)=>{
+ const t=db.transaction(["biodata","media","settings"],"readwrite"),bo=t.objectStore("biodata"),mo=t.objectStore("media"),so=t.objectStore("settings");let failure;
+ t.oncomplete=()=>resolve();t.onabort=()=>reject(failure||t.error||new Error(T("Transaksi dibatalkan")));
+ const qg=so.get("groups"),qm=mo.getAll();let done=0;
+ const ready=()=>{if(++done!==2)return;try{
+ const merged=new Map((qg.result?.value||[]).map(g=>[g.id,g]));for(const g of data.groups)merged.set(g.id,g);
+ for(const g of merged.values()){const seen=new Set();let cur=g;while(cur){restoreAssert(!seen.has(cur.id));seen.add(cur.id);if(cur.parent)restoreAssert(merged.has(cur.parent));cur=merged.get(cur.parent)}}
+ for(const r of data.items)restoreAssert(!r.gid||merged.has(r.gid));
+ for(const m of qm.result){if(data.mids.has(m.id)&&!data.ids.has(m.bid))restoreAssert(false);if(data.ids.has(m.bid)&&!data.mids.has(m.id))mo.delete(m.id)}
+ for(const r of data.items)bo.put(r);for(const m of data.media)mo.put(m);so.put({key:"groups",value:[...merged.values()]});
+ }catch(x){failure=x;t.abort()}};qg.onsuccess=ready;qm.onsuccess=ready;
+ })}
+async function doRestore(file){if(!beginBusy())return;let committed=false;try{await saveNow();toast("Memulihkan…");const data=await prepareRestore(file);await commitRestore(data);committed=true;
+ clearImageCaches();await load();toast(`Dipulihkan: ${data.items.length} biodata, ${data.media.length} media`)
+ }catch(x){toast((committed?"Data dipulihkan, muat ulang aplikasi: ":"Gagal memulihkan: ")+x.message)}finally{finishBusy()}}
+Object.assign(DA,{backup:()=>doBackup(),snooze:()=>{ls("bp_sn",Date.now()+3*DAY);render()},rsgo:async()=>{const f=pendingRs;pendingRs=null;closeM();if(f)await doRestore(f)}});
+document.addEventListener("change",e=>{const t=e.target;if(!busy&&t.hasAttribute("data-rs")&&t.files?.[0]){pendingRs=t.files[0];t.value="";modal(`<h2>Pulihkan backup?</h2><p class="mu"><span data-u>${esc(pendingRs.name)}</span><br>Biodata dengan ID yang sama akan ditimpa. Biodata lain di HP ini tetap ada.</p><div class="acts"><button class="btn" data-a="closeM">Batal</button><button class="btn pr" data-a="rsgo">Pulihkan</button></div>`)}});
+
+/* ---------- bahasa (English default) ---------- */
+let LANG=ls("bp_lang")==="id"?"id":"en";document.documentElement.lang=LANG;
+const LOC=()=>LANG==="id"?"id-ID":"en-US";
+const EN={"Buat Baru":"New","Buat baru":"Create new","Ganti tema terang atau gelap":"Switch light or dark theme","Kunci sekarang":"Lock now",
+"Buat PIN":"Create PIN","PIN 4–8 angka untuk membuka Portal Biodata.":"A 4–8 digit PIN to open Portal Biodata.","Ulangi PIN":"Repeat PIN","Lanjut":"Next","PIN harus 4–8 angka.":"PIN must be 4–8 digits.","PIN tidak sama.":"PINs don’t match.",
+"Pertanyaan pemulihan":"Recovery questions","Tulis 3 pertanyaan sendiri. Kalau lupa PIN, kamu harus menjawab ketiganya dengan benar. Data tidak akan hilang.":"Write 3 questions of your own. If you forget your PIN, you must answer all three correctly. Your data will not be lost.",
+"Nama hewan peliharaan pertamaku?":"My first pet’s name?","Kota tempat aku pertama kali sekolah?":"The city where I first went to school?","Makanan yang paling tidak aku suka?":"The food I like least?","Jawaban":"Answer","Jawaban baru":"New answer","Simpan dan mulai":"Save and start",
+"Masukkan PIN untuk membuka.":"Enter your PIN to open.","Lupa PIN":"Forgot PIN","Buka":"Open","PIN salah.":"Wrong PIN.","Jawab ketiga pertanyaan ini.":"Answer all three questions.","Kembali":"Back","Ada jawaban yang salah.":"One or more answers are wrong.",
+"Buat PIN baru":"Create a new PIN","PIN baru":"New PIN","Ulangi PIN baru":"Repeat new PIN","Simpan PIN":"Save PIN","PIN diganti. Datamu tetap aman.":"PIN changed. Your data is safe.",
+"Tidak bisa dimulai":"Can’t start","Browser tidak mendukung penyimpanan lokal atau enkripsi. Buka lewat Chrome atau Safari biasa, bukan mode privat.":"This browser doesn’t support local storage or encryption. Open it in regular Chrome or Safari, not private mode.",
+"Beranda":"Home","Biodata Saya":"My Biodata","Draf":"Drafts","Arsip":"Archive","Pengaturan":"Settings","Setelan":"Settings",
+"Cari biodata…":"Search biodata…","Cari biodata":"Search biodata","Urutkan":"Sort","Urutkan: Terbaru":"Sort: Newest","Urutkan: Terlama":"Sort: Oldest","Urutkan: Nama A–Z":"Sort: Name A–Z","Urutkan: Nama Z–A":"Sort: Name Z–A",
+"Tampilan kartu":"Card view","Tampilan daftar":"List view","Tambah Biodata":"Add Biodata","Draf Terakhir":"Recent Drafts","Menu biodata":"Biodata menu",
+"Belum ada draf.":"No drafts yet.","Belum ada draf. Saat membuat biodata, centang “Simpan sebagai draf”.":"No drafts yet. When creating a biodata, tick “Save as draft”.","Arsip kosong. Biodata yang diarsipkan muncul di sini.":"The archive is empty. Archived biodata appears here.","Tidak ada biodata yang cocok dengan pencarian.":"No biodata matches your search.",
+"Tampilan":"Appearance","Tema":"Theme","Terang":"Light","Gelap":"Dark","Bahasa":"Language","Gaya tampilan":"Style","Klasik (v1)":"Classic (v1)","Baru (v2)":"New (v2)","Buat biodata":"Create biodata","Buat biodata pertama":"Create your first biodata","Lihat semua":"View all","Kartu":"Cards","Simpan asli":"Save original","Ubah gambar":"Change image","Hapus gambar kustom":"Remove custom image","Grup":"Groups","Grup baru":"New group","+ Grup baru":"+ New group","Nama grup":"Group name","Buat":"Create","Ubah nama grup":"Rename group","Ubah nama":"Rename","Pindahkan grup":"Move group","Pindahkan ke":"Move to","Pindahkan":"Move","Pindahkan ke grup":"Move to group","Tanpa induk (teratas)":"No parent (top level)","Tanpa grup":"No group","Hapus grup?":"Delete group?","Hapus grup":"Delete group","Semua":"All","Hasil pencarian":"Search results","Tidak ada hasil.":"No results.","Belum ada grup. Buat grup untuk mulai merapikan biodata.":"No groups yet. Create a group to start organizing your biodata.","Belum ada sub-grup.":"No sub-groups yet.","Belum ada biodata di grup ini. Tekan + untuk menambah, atau pindahkan lewat menu titik tiga biodata.":"No biodata in this group yet. Tap + to add one, or move one in via its menu.","Nama grup tidak boleh kosong":"Group name can't be empty","Grup dihapus":"Group deleted","Menu grup":"Group menu","Atau ketik kode warna":"Or type a color code","Terapkan":"Apply","Kode warna tidak valid. Contoh: #1E2A4A":"Invalid color code. Example: #1E2A4A","Kode warna":"Color code","Warna utama":"Accent color","Dipakai untuk tab aktif, tombol +, dan sekitarnya. Hanya di v2.":"Used for the active tab, the + button and related controls. v2 only.","Biru tua":"Navy","Toska":"Teal","Hijau":"Green","Merah muda":"Pink","Hitam":"Black","Warna bebas":"Custom color","Kartu geser":"Swipe cards","Tampilan kotak":"Grid view","Tampilan daftar":"List view","Hapus data":"Erase data","Hapus semua biodata":"Delete all biodata","PIN dan pengaturan tetap ada.":"PIN and settings are kept.","Reset total":"Full reset","Menghapus semuanya termasuk PIN. Aplikasi kembali seperti baru.":"Deletes everything including the PIN. The app returns to a fresh state.","Reset":"Reset","Reset total aplikasi?":"Reset the whole app?","Hapus semua biodata?":"Delete all biodata?","Semua biodata, foto, video, PIN, pertanyaan pemulihan, dan pengaturan di browser ini akan dihapus permanen dan tidak bisa dikembalikan. Aplikasi kembali seperti baru.":"All biodata, photos, videos, PIN, recovery questions, and settings in this browser will be permanently deleted and cannot be restored. The app returns to a fresh state.","Semua biodata, foto, video, dan grup di browser ini akan dihapus permanen dan tidak bisa dikembalikan. PIN dan pengaturan tetap ada.":"All biodata, photos, videos, and groups in this browser will be permanently deleted and cannot be restored. PIN and settings are kept.","Saya sudah melakukan backup dan paham data tidak bisa dikembalikan.":"I have made a backup and understand the data cannot be restored.","Reset sekarang":"Reset now","Hapus semua":"Delete all","Semua biodata dihapus":"All biodata deleted","Kualitas gambar di kartu":"Image quality on cards","Pratinjau (hemat)":"Preview (light)","Asli":"Original","Asli: lebih berat jika fotonya banyak.":"Original: heavier with many photos.","Lihat foto asli":"View original photo","Browser ini tidak bisa menampilkan file ini. Gunakan Simpan asli.":"This browser can't display this file. Use Save original.","Gagal menyimpan file":"Failed to save file","Perbarui pratinjau foto":"Refresh photo previews","Perbarui":"Refresh","File asli tidak diubah.":"Original files are not changed.","Memperbarui pratinjau…":"Refreshing previews…","Aktif":"Active","Belum pernah backup":"No backup yet","Backup sekarang":"Back up now","Pulihkan dari backup":"Restore from backup","Pilih file":"Choose file",
+"Keamanan":"Security","Kunci":"Lock","Kunci otomatis":"Auto-lock","1 menit":"1 minute","Mati":"Off","Ganti PIN":"Change PIN","Ganti":"Change","Ubah pertanyaan pemulihan":"Edit recovery questions","Ubah":"Edit",
+"Penyimpanan":"Storage","Menghitung…":"Calculating…","Lindungi data":"Protect data","Data tersimpan di browser HP ini saja, jadi simpan backup secara berkala. Hasil backup berupa file .zip yang foto dan videonya bisa dibuka biasa.":"Data is stored only in this phone’s browser, so keep regular backups. A backup is a .zip file whose photos and videos open like normal files.",
+"Data dilindungi dari pembersihan otomatis":"Data is protected from automatic cleanup","Browser belum mengizinkan perlindungan":"The browser hasn’t allowed protection yet",
+"Ubah biodata":"Edit biodata","Biodata baru":"New biodata","Pilih foto":"Choose photo","Nama lengkap":"Full name","Simpan sebagai draf":"Save as draft","Batal":"Cancel","Simpan":"Save","Foto tidak bisa dibaca":"Photo can’t be read","Tersimpan":"Saved",
+"Ubah nama dan foto":"Edit name and photo","Pulihkan":"Restore","Jadikan aktif":"Make active","Pindahkan ke draf":"Move to drafts","Arsipkan":"Archive","Hapus permanen":"Delete permanently","Hapus permanen?":"Delete permanently?","Hapus":"Delete","Dipindahkan":"Moved","Dihapus":"Deleted",
+"PIN lama":"Old PIN","PIN baru (4–8 angka)":"New PIN (4–8 digits)","PIN lama salah.":"Old PIN is wrong.","PIN baru harus 4–8 angka.":"New PIN must be 4–8 digits.","PIN baru tidak sama.":"New PINs don’t match.","PIN diganti":"PIN changed","PIN saat ini":"Current PIN","Pertanyaan diperbarui":"Questions updated",
+"‹ Kembali":"‹ Back","Selesai":"Done","Belum ada blok. Tekan Tambah blok di bawah.":"No blocks yet. Tap Add block below.","Biodata ini masih kosong. Tekan Edit untuk mengisi.":"This biodata is empty. Tap Edit to fill it in.","Tambah blok":"Add block",
+"Judul & deskripsi":"Title & description","Daftar":"List","Tanggal":"Date","Kontak/Link":"Contact/Link","Galeri":"Gallery","Template cepat":"Quick templates","Data pribadi":"Personal data","Pendidikan":"Education","Kontak":"Contact",
+"Tempat lahir":"Place of birth","Tanggal lahir":"Date of birth","Alamat":"Address","Telepon":"Phone",
+"Judul":"Title","Isi":"Value","Satu poin per baris":"One item per line","Pisahkan dengan koma":"Separate with commas","Satu baris: periode | keterangan":"One line each: period | description",
+"Naikkan":"Move up","Turunkan":"Move down","Hapus blok":"Delete block","Hapus blok?":"Delete block?","Isi blok ini akan hilang.":"This block’s content will be lost.",
+"Judul galeri":"Gallery title","Tambah foto atau video":"Add photo or video","Ketuk media untuk mengubah keterangan atau menghapus.":"Tap a media item to edit its caption or delete it.","Atur media":"Media options","Keterangan":"Caption","Foto":"Photo",
+"Hapus media ini?":"Delete this media?","Tidak bisa dikembalikan.":"This can’t be undone.","Tutup":"Close","Sebelumnya":"Previous","Berikutnya":"Next","Pilih foto atau video":"Choose a photo or video",
+"Nanti":"Later","Menyimpan file belum tersedia di tampilan ini. Buka lewat aplikasi atau browser Claude.":"Saving files isn’t available in this view. Open it in the Claude app or browser.","Menyiapkan backup…":"Preparing backup…","Backup tersimpan":"Backup saved","Backup dibatalkan":"Backup cancelled",
+"Memulihkan…":"Restoring…","Bukan file backup yang valid":"Not a valid backup file","Backup rusak":"Backup is corrupted","Gunakan file backup buatan aplikasi ini":"Use a backup file made by this app","data.json tidak ada":"data.json is missing","Bukan backup Portal Biodata":"Not a Portal Biodata backup",
+"Pulihkan backup?":"Restore backup?","Biodata dengan ID yang sama akan ditimpa. Biodata lain di HP ini tetap ada.":"Biodata with the same ID will be overwritten. Other biodata on this phone stays."};
+Object.assign(EN,{"Aplikasi akan dikunci setelah proses selesai.":"The app will lock when the operation finishes.","Mode tampilan":"View mode","PIN diganti. Data tidak dihapus.":"PIN changed. Data has not been deleted.","Grup induk":"Parent group","Video":"Video","Edit":"Edit","Field":"Field","Tag":"Tag","Timeline":"Timeline","Label":"Label","PIN":"PIN","Backup":"Backup","Menyimpan…":"Saving…","Gagal menyimpan — coba lagi":"Save failed — try again","Penyimpanan penuh":"Storage is full","Transaksi dibatalkan":"Transaction aborted","Struktur backup tidak valid":"Invalid backup structure","File media backup tidak lengkap":"Backup media files are missing","Backup terlalu besar untuk format ZIP ini":"Backup is too large for this ZIP format","Terjadi kesalahan":"Something went wrong","Foto disimpan asli, tetapi browser ini tidak bisa menampilkannya.":"Original photo saved, but this browser cannot display it.","Biodata":"Biodata"});
+const RX=[[/^Data dipulihkan, muat ulang aplikasi: (.*)$/,"Data restored, reload the app: $1"],[/^(\d+) biodata$/,"$1 biodata"],[/^(\d+) biodata · (\d+) grup$/,"$1 biodata · $2 groups"],[/^“(.+)” akan dihapus\. Isinya \((\d+) biodata, (\d+) sub-grup\) dipindahkan ke grup induknya, tidak ikut terhapus\.$/,"“$1” will be deleted. Its contents ($2 biodata, $3 sub-groups) are moved to its parent group, not deleted."],[/^(\d+) pratinjau diperbarui$/,"$1 previews refreshed"],[/^Diperbarui (.+)$/,"Updated $1"],[/^Pertanyaan (\d)$/,"Question $1"],[/^Terlalu banyak percobaan salah\. Coba lagi dalam (\d+) detik\.$/,"Too many wrong attempts. Try again in $1 seconds."],[/^Terjadi kesalahan: (.*)$/,"Something went wrong: $1"],[/^(\d+) menit$/,"$1 minutes"],[/^Terpakai ([\d.]+) MB dari (\d+) MB$/,"Used $1 MB of $2 MB"],[/^Backup terakhir: (.+)$/,"Last backup: $1"],
+[/^Sudah (\d+) hari sejak backup terakhir\. Data hanya tersimpan di HP ini\.$/,"It’s been $1 days since your last backup. Data is only stored on this phone."],[/^Kamu belum pernah membuat backup\. Data hanya tersimpan di HP ini\.$/,"You haven’t made a backup yet. Data is only stored on this phone."],
+[/^(“[^]*”) akan dihapus dan tidak bisa dikembalikan\. Pilih arsip kalau hanya ingin menyimpannya\.$/,"$1 will be deleted and can’t be restored. Choose archive if you only want to keep it."],[/^Buka media (\d+)$/,"Open media $1"],[/^Memproses (\d+) file…$/,"Processing $1 file(s)…"],[/^Gagal memproses (.+)$/,"Couldn’t process $1"],[/^(\d+) file ditambahkan$/,"$1 file(s) added"],
+[/^Backup gagal: (.*)$/,"Backup failed: $1"],[/^Dipulihkan: (\d+) biodata, (\d+) media$/,"Restored: $1 biodata, $2 media"],[/^Gagal memulihkan: (.*)$/,"Restore failed: $1"]];
+function T(s,node){if(LANG!=="en")return s;const k=s.trim();if(!k)return s;if(k==="Draf"&&node&&node.parentNode&&/(^| )(tag|st)( |$)/.test(String(node.parentNode.className)))return s.replace(k,()=>"Draft");
+let o=Object.hasOwn(EN,k)?EN[k]:undefined;if(o===undefined)for(const[r,f]of RX)if(r.test(k)){o=k.replace(r,f);break}return o===undefined?s:s.replace(k,()=>o)}
+const AT=["placeholder","aria-label","title"];
+function skipU(n){for(let e=n.nodeType===3?n.parentNode:n;e&&e!==document.body;e=e.parentNode)if(e.nodeType===1&&(e.hasAttribute("data-u")||/^(TEXTAREA|SCRIPT|STYLE)$/.test(e.tagName)))return true;return false}
+function loc1(n){if(n.nodeType===3){if(n.__t!==undefined&&n.data===n.__t)return;if(skipU(n))return;const c=n.data,o=T(c,n);if(o!==c){n.__o=c;n.__t=o;n.data=o}}
+else if(n.nodeType===1&&!skipU(n))for(const a of AT){const v=n.getAttribute(a);if(!v||(n.__at&&n.__at[a]===v))continue;const o=T(v);if(o!==v){(n.__ao=n.__ao||{})[a]=v;(n.__at=n.__at||{})[a]=o;n.setAttribute(a,o)}}}
+function loc(root){if(LANG!=="en"||!root||(root.nodeType!==1&&root.nodeType!==3))return;loc1(root);if(root.nodeType===1){const w=document.createTreeWalker(root,5);let n;while((n=w.nextNode()))loc1(n)}}
+function unloc(){const w=document.createTreeWalker(document.body,5);let n;while((n=w.nextNode())){if(n.nodeType===3){if(n.__t!==undefined&&n.data===n.__t){n.data=n.__o;n.__t=undefined}}else if(n.__ao)for(const a in n.__ao){if(n.getAttribute(a)===n.__at[a])n.setAttribute(a,n.__ao[a]);delete n.__ao[a];delete n.__at[a]}}}
+function setLang(v){if(v==="id"&&LANG==="en"){LANG="id";unloc()}else LANG=v;ls("bp_lang",v);document.documentElement.lang=v;if(v==="en")loc(document.body);render()}
+new MutationObserver(ms=>{if(LANG!=="en")return;for(const m of ms){if(m.type==="childList")m.addedNodes.forEach(loc);else loc(m.target)}}).observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:AT});
+loc(document.body);
+document.addEventListener("change",e=>{if(e.target.id==="lg")setLang(e.target.value)});
+
+/* ---------- tema ---------- */
+function applyTheme(t){document.documentElement.dataset.theme=t;let m=document.querySelector("meta[name=theme-color]");if(!m){m=document.createElement("meta");m.name="theme-color";document.head.append(m)}m.content=t==="dark"?(UI2()?"#101012":"#1a1b26"):"#ffffff";applyAcc()}
+const ACCS=[["#1e2a4a","Biru tua"],["#4f46e5","Indigo"],["#0f766e","Toska"],["#15803d","Hijau"],["#be185d","Merah muda"],["#16161a","Hitam"]];
+const hx=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+const rgb2hex=(r,g,b)=>"#"+[r,g,b].map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,"0")).join("");
+const mixw=(c,w)=>{const[r,g,b]=hx(c);return rgb2hex(r*(1-w)+255*w,g*(1-w)+255*w,b*(1-w)+255*w)};
+function toHsl(c){const[r,g,b]=hx(c).map(v=>v/255),mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;let h=0,s=0;if(d){s=d/(1-Math.abs(2*l-1));h=mx===r?((g-b)/d+(g<b?6:0)):mx===g?(b-r)/d+2:(r-g)/d+4;h*=60}return[h,s,l]}
+function fromHsl(h,s,l){const a=s*Math.min(l,1-l),f=n=>{const k=(n+h/30)%12;return l-a*Math.max(-1,Math.min(k-3,9-k,1))};return rgb2hex(f(0)*255,f(8)*255,f(4)*255)}
+function applyAcc(){const st=document.documentElement.style;["--pr","--pt","--ac","--lk"].forEach(k=>st.removeProperty(k));const a=ls("bp_acc");if(!a||!UI2()||!/^#[0-9a-f]{6}$/i.test(a))return;
+if(document.documentElement.dataset.theme==="dark"){const[h,s]=toHsl(a);st.setProperty("--pr",fromHsl(h,Math.min(s,.8),.68));st.setProperty("--pt","#101012");st.setProperty("--ac",fromHsl(h,Math.min(s,.35),.2));st.setProperty("--lk",fromHsl(h,Math.min(s,.8),.75))}
+else{const[r,g,b]=hx(a),lum=(.299*r+.587*g+.114*b)/255;st.setProperty("--pr",a);st.setProperty("--pt",lum>.62?"#151a2c":"#fff");st.setProperty("--ac",mixw(a,.9));st.setProperty("--lk",a)}}
+function setAcc(c){try{c===ACCS[0][0]?localStorage.removeItem("bp_acc"):localStorage.setItem("bp_acc",c)}catch(e){}applyAcc();render()}
+DA.acc=t=>setAcc(t.dataset.c);
+DA.hexok=()=>{const i=$("#hexin");let v=(i&&i.value||"").trim().replace(/^#/,"");if(/^[0-9a-f]{3}$/i.test(v))v=v.split("").map(c=>c+c).join("");if(!/^[0-9a-f]{6}$/i.test(v))return toast("Kode warna tidak valid. Contoh: #1E2A4A");setAcc("#"+v.toLowerCase())};
+function applyUI(){document.documentElement.dataset.ui=ls("bp_ui")==="v2"?"v2":"v1";applyTheme(ls("bp_theme")==="dark"?"dark":"light")}
+applyUI();
+DA.theme=t=>{const n=t.dataset.t||(document.documentElement.dataset.theme==="dark"?"light":"dark");ls("bp_theme",n);applyTheme(n);render()};
+DA.view2=t=>{ls("bp_v2view",t.dataset.m);render()};
+DA.gopen=t=>{S.gid=t.dataset.id;S.gtab="all";S.q="";render();scrollTo(0,0)};
+DA.gtab=t=>{S.gtab=t.dataset.v;S.gid=null;S.q="";render()};
+DA.gnav=t=>{S.gid=t.dataset.id||null;S.gtab="all";S.q="";render()};
+DA.gnew=()=>{S.gd={m:"new"};modal(`<h2>Grup baru</h2><label for="gn">Nama grup</label><input type="text" id="gn" maxlength="60" autocomplete="off"><div class="acts"><button class="btn" data-a="closeM">Batal</button><button class="btn pr" data-a="gok">Buat</button></div>`);setTimeout(()=>{const i=$("#gn");if(i)i.focus()},60)};
+DA.grename=t=>{const g=gById(t.dataset.id);if(!g)return;S.gd={m:"ren",id:g.id};modal(`<h2>Ubah nama grup</h2><label for="gn">Nama grup</label><input type="text" id="gn" maxlength="60" value="${esc(g.name)}" autocomplete="off"><div class="acts"><button class="btn" data-a="closeM">Batal</button><button class="btn pr" data-a="gok">Simpan</button></div>`);setTimeout(()=>{const i=$("#gn");if(i)i.select()},60)};
+DA.gok=async()=>{const i=$("#gn"),v=String(i&&i.value||"").trim().slice(0,60);if(!v)return toast("Nama grup tidak boleh kosong");const d=S.gd||{};
+if(d.m==="new")G().push({id:uid(),name:v,parent:S.gid||null,t:Date.now()});else{const g=gById(d.id);if(g)g.name=v}
+await saveGroups();closeM();render();toast("Tersimpan")};
+DA.gmenu=t=>{const g=gById(t.dataset.id);if(!g)return;modal(`<h2 data-u>${esc(g.name)}</h2><div style="height:12px"></div><button class="nv" data-a="grename" data-id="${g.id}">Ubah nama</button><button class="nv" data-a="gcov" data-id="${g.id}">Ubah gambar</button>${g.cover?`<button class="nv" data-a="gcov0" data-id="${g.id}">Hapus gambar kustom</button>`:""}<button class="nv" data-a="gmove" data-id="${g.id}">Pindahkan grup</button><button class="nv dg" data-a="gdel" data-id="${g.id}" style="color:var(--dg)">Hapus grup</button>`,"sheet")};
+DA.gmove=t=>{const g=gById(t.dataset.id);if(!g)return;modal(`<h2>Pindahkan grup</h2><p class="mu" data-u>${esc(g.name)}</p><label for="gsel">Pindahkan ke</label><select id="gsel">${gOpts(g.parent||"",gDesc(g.id),"Tanpa induk (teratas)")}</select><div class="acts"><button class="btn" data-a="closeM">Batal</button><button class="btn pr" data-a="gmv" data-id="${g.id}">Pindahkan</button></div>`)};
+DA.gmv=async t=>{const g=gById(t.dataset.id);if(!g)return;g.parent=$("#gsel").value||null;await saveGroups();closeM();render();toast("Dipindahkan")};
+DA.gcov=t=>{const g=gById(t.dataset.id);if(!g)return;const i=document.createElement("input");i.type="file";i.accept="image/*";i.onchange=async()=>{const f=i.files[0];if(!f||!beginBusy())return;try{const thumb=await shrink(f,1280).catch(()=>null);g.cover=f;g.coverT=thumb;g.ct=Date.now();await saveGroups();closeM();render();toast("Tersimpan")}catch(x){reportError(x)}finally{finishBusy()}};i.click()};
+DA.gcov0=async t=>{const g=gById(t.dataset.id);if(!g)return;delete g.cover;delete g.coverT;delete g.ct;await saveGroups();closeM();render();toast("Tersimpan")};
+DA.gdel=t=>{const g=gById(t.dataset.id);if(!g)return;const n=gCount(g.id),k=G().filter(x=>x.parent===g.id).length;modal(`<h2>Hapus grup?</h2><p>“${esc(g.name)}” akan dihapus. Isinya (${n} biodata, ${k} sub-grup) dipindahkan ke grup induknya, tidak ikut terhapus.</p><div class="acts"><button class="btn" data-a="closeM">Batal</button><button class="btn dg" data-a="gdel2" data-id="${g.id}">Hapus grup</button></div>`)};
+DA.gdel2=async t=>{const g=gById(t.dataset.id);if(!g)return;const p=g.parent||null;const groups=G().filter(x=>x.id!==g.id).map(x=>x.parent===g.id?{...x,parent:p}:x);const db=await dbp;await new Promise((res,rej)=>{const tx=db.transaction(["biodata","settings"],"readwrite");tx.oncomplete=res;tx.onabort=()=>rej(tx.error||new Error("Transaksi dibatalkan"));for(const r of S.items.filter(r=>r.gid===g.id))tx.objectStore("biodata").put({...r,gid:p});tx.objectStore("settings").put({key:"groups",value:groups})});S.items=S.items.map(r=>r.gid===g.id?{...r,gid:p}:r);S.groups=groups;if(S.gid===g.id)S.gid=p;closeM();render();toast("Grup dihapus")};
+DA.mvg=t=>{const r=byId(t.dataset.id);if(!r)return;modal(`<h2>Pindahkan ke grup</h2><p class="mu" data-u>${esc(r.nama)}</p><label for="gsel">Grup</label><select id="gsel">${gOpts(effG(r),null)}</select><div class="acts"><button class="btn" data-a="closeM">Batal</button><button class="btn pr" data-a="mvgok" data-id="${r.id}">Pindahkan</button></div>`)};
+DA.mvgok=async t=>{const r=byId(t.dataset.id);if(!r)return;await Store.put({...r,gid:$("#gsel").value||null,updatedAt:Date.now()});closeM();await load();toast("Dipindahkan")};
+DA.tab2=t=>{S.view=t.dataset.v;render()};
+DA.ui=t=>{ls("bp_ui",t.dataset.s==="v2"?"v2":"v1");applyUI();render()};
+
+/* ---------- mulai ---------- */
+(async()=>{
+try{if(!window.indexedDB||!crypto.subtle)throw new Error("Browser tidak mendukung penyimpanan lokal atau enkripsi. Buka lewat Chrome atau Safari biasa, bukan mode privat.");
+AUTH=await Store.get("auth");S.items=await Store.all();S.groups=(await Store.get("groups"))||[];
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+lockUI(AUTH?"login":"setup1")}
+catch(x){const K=$("#lock");K.hidden=false;K.innerHTML=`<div class="box"><h2>Tidak bisa dimulai</h2><p class="mu">${esc(x.message)}</p></div>`}
+})();
+</script>
+</body>
+</html>
